@@ -56,13 +56,10 @@ footer{padding:8px 20px;color:var(--muted);font-size:12.5px}
 
 <div id="sheet">
   <h2>Einstellungen</h2>
-  <label for="wurl">Adresse des Angebots-Dienstes (Worker)</label>
-  <input id="wurl" type="url" placeholder="https://…workers.dev" autocomplete="off" autocapitalize="off">
-  <label for="mid">EDEKA-Markt (Marktnummer)</label>
-  <input id="mid" inputmode="numeric" placeholder="z. B. 046236, leer = kein EDEKA" autocomplete="off">
-  <label class="chk"><input type="checkbox" id="aldi"> ALDI SÜD (bundesweite Wochenangebote)</label>
-  <div class="hint">Der Dienst holt die Angebote. Die Einstellungen bleiben auf diesem iPhone gespeichert.</div>
-  <div class="row"><button id="save">Speichern &amp; Angebote laden</button></div>
+  <label class="chk"><input type="checkbox" id="c_edeka"> EDEKA (lokaler Markt)</label>
+  <label class="chk"><input type="checkbox" id="c_aldi"> ALDI SÜD (bundesweit)</label>
+  <div class="hint">Die Angebote kommen aus der Datei offers.json. Sie wird mit dem Windows-Programm erzeugt und im GitHub-Repository dieser App hochgeladen.</div>
+  <div class="row"><button id="reload">Angebote neu laden</button></div>
   <div class="row"><button id="close" class="ghost">Schließen</button></div>
   <div id="st"></div>
 </div>
@@ -73,12 +70,9 @@ const load=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}
 const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 
 let items=load("items",[]);
-let settings=load("settings",{marketId:"",workerUrl:"",aldi:false});
-let cache=load("offers",null);
-let errors={edeka:"",aldi:""};
-// Alten Cache (nur EDEKA) übernehmen
-if(cache&&cache.offers&&!cache.edeka){cache={edeka:{marketId:cache.marketId,national:cache.national,offers:cache.offers,fetchedAt:cache.fetchedAt},aldi:null}}
-if(!cache)cache={edeka:null,aldi:null};
+let prefs=load("prefs",{off:[]});          // abgeschaltete Ketten
+let data=load("offersData",null);          // {generated, sources, offers}
+let loadErr="";
 
 /* ---------- Text-Abgleich ---------- */
 const STOP=new Set(["und","mit","der","die","das","frische","frisch","versch","sorten"]);
@@ -90,11 +84,9 @@ const hit=(hay,w)=>{const s=stem(w);return s.length>=5?hay.includes(s):hay.inclu
 const todayStr=()=>new Date().toLocaleDateString("sv-SE");
 
 function activeOffers(){
-  const t=todayStr(),all=[];
-  const add=(src,chain)=>{if(src&&Array.isArray(src.offers))src.offers.forEach(o=>all.push({...o,chain:o.chain||chain}))};
-  if(settings.marketId)add(cache.edeka,"EDEKA");
-  if(settings.aldi)add(cache.aldi,"ALDI SÜD");
-  return all.filter(o=>!o.validTo||o.validTo>=t)
+  if(!data||!Array.isArray(data.offers))return[];
+  const t=todayStr();
+  return data.offers.filter(o=>!prefs.off.includes(o.chain)&&(!o.validTo||o.validTo>=t))
     .map(o=>({...o,hay:" "+norm(o.title+" "+(o.subtitle||""))+" "}));
 }
 function matchesFor(text,offers){
@@ -107,7 +99,7 @@ const fmtDate=d=>{const m=/^\d{4}-(\d\d)-(\d\d)/.exec(d||"");return m?m[2]+"."+m
 function offerLine(o){
   const t=todayStr();
   const parts=[o.title];
-  const p=fmtPrice(o.price);if(p)parts.push(p);
+  const p=fmtPrice(o.price);if(p)parts.push(p+(o.app?" (App)":""));
   if(o.validFrom&&o.validFrom>t)parts.push("ab "+fmtDate(o.validFrom));
   else if(o.validTo)parts.push("bis "+fmtDate(o.validTo));
   if(o.chain)parts.push(o.chain);
@@ -144,84 +136,62 @@ function render(){
   if(hits)c+=(c?" · ":"")+`${hits} im Angebot`;
   $("count").textContent=c;
   $("foot").textContent=statusText();
-  if($("st"))setSettingsStatus();
+  setSettingsStatus();
 }
 
-/* ---------- Angebote laden ---------- */
-const hasEdeka=()=>!!(settings.marketId&&settings.workerUrl);
-const hasAldi=()=>!!(settings.aldi&&settings.workerUrl);
-const fmtWhen=ts=>{const d=new Date(ts);return d.toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit"})+" "+d.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"})};
+/* ---------- Angebotsdatei ---------- */
+const fmtWhen=iso=>{const d=new Date(iso);if(isNaN(d))return"";return d.toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit"})+" "+d.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"})};
 function statusText(){
-  if(!hasEdeka()&&!hasAldi())return"Angebote: in den Einstellungen (⚙︎) EDEKA oder ALDI SÜD auswählen.";
+  if(!data)return loadErr?("Angebote: "+loadErr):"Angebote werden geladen …";
   const p=[];
-  if(hasEdeka()){
-    if(errors.edeka)p.push("EDEKA: "+errors.edeka);
-    else if(!cache.edeka||cache.edeka.marketId!==settings.marketId)p.push("EDEKA wird geladen …");
-    else p.push(`EDEKA Markt ${cache.edeka.marketId}: ${cache.edeka.offers.length}${cache.edeka.national?" (bundesweit, kein lokaler Markt)":""} · Stand ${fmtWhen(cache.edeka.fetchedAt)}`);
+  const src=data.sources||{};
+  const names={edeka:"EDEKA",aldi:"ALDI SÜD"};
+  for(const k of Object.keys(src)){
+    const s=src[k];
+    let t=(names[k]||k)+(k==="edeka"&&s.marketName?" "+s.marketName:"")+": "+(s.count??"?");
+    if(s.error)t+=" (veraltet, Fehler beim letzten Lauf)";
+    p.push(t);
   }
-  if(hasAldi()){
-    if(errors.aldi)p.push("ALDI SÜD: "+errors.aldi);
-    else if(!cache.aldi)p.push("ALDI SÜD wird geladen …");
-    else p.push(`ALDI SÜD: ${cache.aldi.offers.length} · Stand ${fmtWhen(cache.aldi.fetchedAt)}`);
+  let t=p.join(" | ");
+  if(data.generated){
+    t+=(t?" · ":"")+"Stand "+fmtWhen(data.generated);
+    const age=(Date.now()-new Date(data.generated))/864e5;
+    if(age>8)t+=" (älter als 8 Tage)";
   }
-  return p.join(" | ");
+  if(loadErr)t+=" · Aktualisieren nicht möglich: "+loadErr;
+  return t;
 }
-function setSettingsStatus(){
-  const s=$("st");s.textContent=statusText();
-  s.className=(errors.edeka||errors.aldi||s.dataset.msg)?"err":"";
-}
-async function getJson(url){
-  const ctrl=new AbortController();const to=setTimeout(()=>ctrl.abort(),40000);
-  try{
-    const r=await fetch(url,{signal:ctrl.signal});
-    let j;try{j=await r.json()}catch(e){throw new Error("Antwort nicht lesbar (HTTP "+r.status+")")}
-    if(!r.ok||j.error)throw new Error(j.error||("HTTP "+r.status));
-    return j;
-  }catch(e){
-    throw new Error(e.name==="AbortError"?"Zeitüberschreitung beim Laden":e.message);
-  }finally{clearTimeout(to)}
-}
+function setSettingsStatus(){const s=$("st");if(s){s.textContent=statusText();s.className=loadErr?"err":""}}
 async function refresh(){
-  $("st").dataset.msg="";
-  if(!hasEdeka()&&!hasAldi()){render();return}
-  errors={edeka:"",aldi:""};render();
-  const base=settings.workerUrl.replace(/\/+$/,"");
-  const jobs=[];
-  if(hasEdeka())jobs.push(getJson(base+"/offers?marketId="+encodeURIComponent(settings.marketId))
-    .then(j=>{cache.edeka={marketId:settings.marketId,fetchedAt:Date.now(),national:!!j.national,offers:Array.isArray(j.offers)?j.offers:[]}})
-    .catch(e=>{errors.edeka="Laden fehlgeschlagen ("+e.message+")"}));
-  if(hasAldi())jobs.push(getJson(base+"/aldi-sued")
-    .then(j=>{cache.aldi={fetchedAt:Date.now(),offers:Array.isArray(j.offers)?j.offers:[]}})
-    .catch(e=>{errors.aldi="Laden fehlgeschlagen ("+e.message+")"}));
-  await Promise.all(jobs);
-  store("offers",cache);
+  loadErr="";
+  try{
+    const r=await fetch("offers.json?t="+Date.now(),{cache:"no-store"});
+    if(r.status===404)throw new Error("noch keine Datei offers.json im Repository");
+    if(!r.ok)throw new Error("HTTP "+r.status);
+    const j=await r.json();
+    if(!j||!Array.isArray(j.offers))throw new Error("Datei hat ein unerwartetes Format");
+    data=j;store("offersData",data);
+  }catch(e){loadErr=e.message}
   render();
-}
-function isStale(){
-  const old=src=>!src||Date.now()-src.fetchedAt>6*3600*1000;
-  return (hasEdeka()&&(old(cache.edeka)||cache.edeka.marketId!==settings.marketId))||(hasAldi()&&old(cache.aldi));
 }
 
 /* ---------- Einstellungen ---------- */
-$("gear").onclick=()=>{$("mid").value=settings.marketId||"";$("wurl").value=settings.workerUrl||"";$("aldi").checked=!!settings.aldi;$("st").dataset.msg="";$("sheet").classList.add("open");setSettingsStatus()};
+const CHAINS={c_edeka:"EDEKA",c_aldi:"ALDI SÜD"};
+$("gear").onclick=()=>{for(const id in CHAINS)$(id).checked=!prefs.off.includes(CHAINS[id]);$("sheet").classList.add("open");setSettingsStatus()};
 $("close").onclick=()=>$("sheet").classList.remove("open");
-$("save").onclick=()=>{
-  const mid=$("mid").value.replace(/\D/g,"");
-  const url=$("wurl").value.trim();
-  const aldi=$("aldi").checked;
-  const msg=t=>{$("st").textContent=t;$("st").className="err";$("st").dataset.msg="1"};
-  if(!/^https:\/\/\S+$/.test(url))return msg("Die Adresse muss mit https:// beginnen.");
-  if(!mid&&!aldi)return msg("Bitte eine Marktnummer eintragen oder ALDI SÜD aktivieren.");
-  settings={marketId:mid,workerUrl:url,aldi};store("settings",settings);
-  refresh();
+for(const id in CHAINS)$(id).onchange=()=>{
+  const n=CHAINS[id];prefs.off=prefs.off.filter(x=>x!==n);
+  if(!$(id).checked)prefs.off.push(n);
+  store("prefs",prefs);render();
 };
+$("reload").onclick=()=>{$("st").textContent="Lade …";refresh()};
 
 /* ---------- Eingabe ---------- */
-$("f").onsubmit=e=>{e.preventDefault();const v=$("in").value.trim();if(!v)return;items.unshift({text:v,done:false});$("in").value="";store("items",items);render()};
+$("f").onsubmit=e=>{e.preventDefault();const v=$("in").value.trim();if(!v)return;items.unshift({text:v});$("in").value="";store("items",items);render()};
 
 render();
-if(isStale())refresh();
-document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&isStale())refresh()});
+refresh();
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")refresh()});
 </script>
 </body>
 </html>

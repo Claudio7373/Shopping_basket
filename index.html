@@ -32,6 +32,7 @@ li{display:flex;align-items:flex-start;gap:10px;padding:7px 0;border-bottom:1px 
 .t{word-break:break-word}
 .o{font-size:12.5px;color:var(--accent);margin-top:1px;line-height:1.3}
 .o b{font-weight:700}
+.o.more{color:var(--muted);padding:3px 0 2px;font-weight:600}
 .del{background:none;color:var(--muted);padding:0 8px;font-size:20px;line-height:1;font-weight:400}
 .empty{color:var(--muted);padding:24px 0;border:0}
 footer{padding:8px 20px;color:var(--muted);font-size:12.5px}
@@ -107,6 +108,7 @@ function offerLine(o){
 }
 
 /* ---------- Liste ---------- */
+const expanded=new Set();
 const byName=(x,y)=>x.text.localeCompare(y.text,"de",{sensitivity:"base"});
 function render(){
   const offers=activeOffers();
@@ -125,8 +127,14 @@ function render(){
     const m=matchesFor(it.text,offers);
     if(m.length){
       hits++;li.classList.add("hit");
-      m.slice(0,2).forEach(o=>{const d=document.createElement("div");d.className="o";d.innerHTML="<b>%</b> ";d.appendChild(document.createTextNode(offerLine(o)));main.appendChild(d)});
-      if(m.length>2){const d=document.createElement("div");d.className="o";d.textContent="+ "+(m.length-2)+" weitere Treffer";main.appendChild(d)}
+      const open=expanded.has(it.text),SHOW=3;
+      (open?m:m.slice(0,SHOW)).forEach(o=>{const d=document.createElement("div");d.className="o";d.innerHTML="<b>%</b> ";d.appendChild(document.createTextNode(offerLine(o)));main.appendChild(d)});
+      if(m.length>SHOW){
+        const d=document.createElement("div");d.className="o more";
+        d.textContent=open?"weniger anzeigen ▴":"+ "+(m.length-SHOW)+" weitere Treffer anzeigen ▾";
+        d.onclick=()=>{open?expanded.delete(it.text):expanded.add(it.text);render()};
+        main.appendChild(d);
+      }
     }
     const del=document.createElement("button");del.className="del";del.setAttribute("aria-label","Löschen");del.textContent="×";
     del.onclick=()=>{const i=items.indexOf(it);if(i>-1)items.splice(i,1);store("items",items);render()};

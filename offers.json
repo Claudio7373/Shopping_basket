@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T16:54:26",
+ "generated": "2026-12-23T05:21:31",
  "sources": {
   "edeka": {
    "marketId": "046236",
@@ -11,7 +11,7 @@
   },
   "aldi": {
    "count": 298,
-   "error": "IncompleteRead(115368 bytes read)",
+   "error": "IncompleteRead(112725 bytes read)",
    "stale": true
   }
  },
@@ -1283,7 +1283,7 @@
   },
   {
    "chain": "EDEKA",
-   "title": "Riesengarnelenschwänze 8/12 ab 22.12.",
+   "title": "Riesengarnelenschwänze 8/12",
    "subtitle": "Black-Tiger-Garnelen (Seawater) roh, ohne Kopf, entdarmt, zum Verkauf aufgetaut, aromatisches Fleisch für die vielseitige Verwendung in der Küche, 100 g",
    "price": "2.99",
    "priceOld": "",

@@ -11,10 +11,11 @@
       "steps": [
         {"uses": "actions/checkout@v4"},
         {"uses": "actions/setup-python@v5", "with": {"python-version": "3.12"}},
-        {"name": "Angebote sammeln", "run": "python angebote_sammeln.py --debug"},
+        {"name": "Angebote sammeln", "run": "python angebote_sammeln.py --kein-aldi --debug"},
         {"name": "offers.json speichern", "run": "git config user.name \"angebote-bot\"\ngit config user.email \"actions@users.noreply.github.com\"\ngit add offers.json\nif git diff --cached --quiet; then\n  echo \"Keine Aenderung\"\nelse\n  git commit -m \"Angebote aktualisiert\"\n  git push\nfi"}
       ]
     }
   }
 }
+
 

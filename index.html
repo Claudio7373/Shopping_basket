@@ -81,7 +81,11 @@ const norm=s=>String(s||"").toLowerCase().replace(/ß/g,"ss").replace(/æ/g,"ae"
   .normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();
 const tokensOf=t=>norm(t).split(" ").filter(w=>w.length>=3&&!/^\d/.test(w)&&!STOP.has(w));
 const stem=w=>w.length>5?w.replace(/(en|er|e|n|s)$/,""):w;
-const hit=(hay,w)=>{const s=stem(w);return s.length>=5?hay.includes(s):hay.includes(" "+s)};
+const hit=(hay,w)=>{
+  if(w.length>=5&&hay.includes(w))return true;          // ganzes Wort irgendwo (auch in Zusammensetzungen: Milch -> Vollmilch)
+  const s=stem(w);                                       // Mehrzahl/Endung entfernt (Kartoffeln -> kartoffel)
+  return s.length>=6?hay.includes(s):hay.includes(" "+s); // kurze Stämme nur am Wortanfang
+};
 const todayStr=()=>new Date().toLocaleDateString("sv-SE");
 
 function activeOffers(){
@@ -127,7 +131,7 @@ function render(){
     const m=matchesFor(it.text,offers);
     if(m.length){
       hits++;li.classList.add("hit");
-      const open=expanded.has(it.text),SHOW=3;
+      const open=expanded.has(it.text),SHOW=1;
       (open?m:m.slice(0,SHOW)).forEach(o=>{const d=document.createElement("div");d.className="o";d.innerHTML="<b>%</b> ";d.appendChild(document.createTextNode(offerLine(o)));main.appendChild(d)});
       if(m.length>SHOW){
         const d=document.createElement("div");d.className="o more";

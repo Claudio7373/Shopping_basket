@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<title>Einkauf</title>
+<title>Claudio's shopping list</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -19,7 +19,7 @@ html,body{margin:0;height:100%}
 body{background:var(--bg);color:var(--ink);font:16px/1.25 -apple-system,system-ui,sans-serif;
  padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);display:flex;flex-direction:column}
 header{padding:20px 20px 6px;display:flex;justify-content:space-between;align-items:flex-end}
-h1{margin:0;font-size:32px;letter-spacing:-.02em}
+h1{margin:0;font-size:26px;letter-spacing:-.02em;line-height:1.15}
 #count{color:var(--muted);font-size:15px;margin-top:2px;min-height:19px}
 button{font:inherit;border:0;border-radius:12px;padding:0 18px;background:var(--accent);color:var(--onaccent);font-weight:600}
 button.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
@@ -50,7 +50,7 @@ footer{padding:8px 20px;color:var(--muted);font-size:12.5px}
 </style>
 </head>
 <body>
-<header><div><h1>Einkauf</h1><div id="count"></div></div><button id="gear" aria-label="Einstellungen">⚙︎</button></header>
+<header><div><h1>Claudio's shopping list</h1><div id="count"></div></div><button id="gear" aria-label="Einstellungen">⚙︎</button></header>
 <form id="f"><input id="in" placeholder="Was fehlt?" autocomplete="off" enterkeyhint="done"><button class="add">Hinzufügen</button></form>
 <ul id="list"></ul>
 <footer id="foot"></footer>

@@ -287,6 +287,13 @@ def main():
     def run(key, chain, enabled, fn):
         nonlocal ok_any
         if not enabled:
+            # Übersprungene Kette: bisherige Angebote und Quellenangaben unverändert übernehmen
+            prev = [o for o in old_offers if o.get("chain") == chain]
+            if prev or key in old_sources:
+                sinfo = dict(old_sources.get(key, {}))
+                sinfo["count"] = len(prev)
+                sources[key] = sinfo
+                offers.extend(prev)
             return
         try:
             info, got = fn()

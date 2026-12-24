@@ -18,29 +18,34 @@
 html,body{margin:0;height:100%}
 body{background:var(--bg);color:var(--ink);font:16px/1.25 -apple-system,system-ui,sans-serif;
  padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);display:flex;flex-direction:column}
-header{padding:20px 20px 6px;display:flex;justify-content:space-between;align-items:flex-end}
+.view{display:flex;flex-direction:column;flex:1;min-height:0}
+.view[hidden]{display:none}
+header{padding:20px 20px 6px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
 h1{margin:0;font-size:26px;letter-spacing:-.02em;line-height:1.15}
-#count{color:var(--muted);font-size:15px;margin-top:2px;min-height:19px}
+#count,#pcount{color:var(--muted);font-size:15px;margin-top:2px;min-height:19px}
+.actions{display:flex;align-items:center;gap:8px;flex:none}
 button{font:inherit;border:0;border-radius:12px;padding:0 18px;background:var(--accent);color:var(--onaccent);font-weight:600}
 button.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
+button.pill{height:34px;padding:0 14px;font-size:15px}
 #gear{background:none;color:var(--muted);font-size:26px;padding:4px 6px;font-weight:400;line-height:1}
 form#f{display:flex;gap:8px;padding:10px 20px}
+form#f button{height:42px}
 input{flex:1;min-width:0;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)}
 ul{list-style:none;margin:0;padding:0 20px 16px;overflow:auto;flex:1}
 li{display:flex;align-items:flex-start;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}
 .main{flex:1;min-width:0}
 .t{word-break:break-word}
+.t small{color:var(--muted);font-size:12.5px;margin-left:6px}
 .o{font-size:12.5px;color:var(--accent);margin-top:1px;line-height:1.3}
 .o b{font-weight:700}
-.o.more{color:var(--muted);padding:3px 0 2px;font-weight:600}
+.o.more{color:var(--muted);padding:3px 0 2px;font-weight:600;cursor:pointer}
 .del{background:none;color:var(--muted);padding:0 8px;font-size:20px;line-height:1;font-weight:400}
 .empty{color:var(--muted);padding:24px 0;border:0}
 footer{padding:8px 20px;color:var(--muted);font-size:12.5px}
 #sheet{position:fixed;inset:0;background:var(--bg);padding:env(safe-area-inset-top) 20px env(safe-area-inset-bottom);overflow:auto;display:none;z-index:10}
 #sheet.open{display:block}
 #sheet h2{font-size:26px;margin:20px 0 4px;letter-spacing:-.02em}
-#sheet label{display:block;margin:16px 0 6px;font-weight:600}
-#sheet .hint{color:var(--muted);font-size:13.5px;margin-top:6px}
+#sheet .hint{color:var(--muted);font-size:13.5px;margin-top:10px}
 #sheet .row{display:flex;gap:8px;margin-top:18px}
 #sheet .row button{height:44px;flex:1}
 #sheet .chk{display:flex;align-items:center;gap:10px;margin:18px 0 0;font-weight:600}
@@ -50,16 +55,32 @@ footer{padding:8px 20px;color:var(--muted);font-size:12.5px}
 </style>
 </head>
 <body>
-<header><div><h1>Claudio's shopping list</h1><div id="count"></div></div><button id="gear" aria-label="Einstellungen">⚙︎</button></header>
-<form id="f"><input id="in" placeholder="Was fehlt?" autocomplete="off" enterkeyhint="done"><button class="add">Hinzufügen</button></form>
-<ul id="list"></ul>
-<footer id="foot"></footer>
+
+<!-- Ergebnis-Screen (Startseite) -->
+<div id="vRes" class="view">
+  <header>
+    <div><h1>Claudio's shopping list</h1><div id="count"></div></div>
+    <div class="actions"><button id="toCfg" class="ghost pill">Produkte</button><button id="gear" aria-label="Einstellungen">⚙︎</button></div>
+  </header>
+  <ul id="list"></ul>
+  <footer id="foot"></footer>
+</div>
+
+<!-- Konfigurations-Screen: Produkte pflegen -->
+<div id="vCfg" class="view" hidden>
+  <header>
+    <div><h1>Meine Produkte</h1><div id="pcount"></div></div>
+    <div class="actions"><button id="toRes" class="pill">Fertig</button></div>
+  </header>
+  <form id="f"><input id="in" placeholder="Produkt hinzufügen" autocomplete="off" enterkeyhint="done"><button class="add">Hinzufügen</button></form>
+  <ul id="plist"></ul>
+</div>
 
 <div id="sheet">
   <h2>Einstellungen</h2>
   <label class="chk"><input type="checkbox" id="c_edeka"> EDEKA (lokaler Markt)</label>
   <label class="chk"><input type="checkbox" id="c_aldi"> ALDI SÜD (bundesweit)</label>
-  <div class="hint">Die Angebote kommen aus der Datei offers.json. Sie wird mit dem Windows-Programm erzeugt und im GitHub-Repository dieser App hochgeladen.</div>
+  <div class="hint">Die Angebote kommen aus der Datei offers.json. Sie wird mit dem Windows-Programm bzw. dem automatischen Lauf auf GitHub erzeugt.</div>
   <div class="row"><button id="reload">Angebote neu laden</button></div>
   <div class="row"><button id="close" class="ghost">Schließen</button></div>
   <div id="st"></div>
@@ -74,6 +95,7 @@ let items=load("items",[]);
 let prefs=load("prefs",{off:[]});          // abgeschaltete Ketten
 let data=load("offersData",null);          // {generated, sources, offers}
 let loadErr="";
+const expanded=new Set();
 
 /* ---------- Text-Abgleich ---------- */
 const STOP=new Set(["und","mit","der","die","das","frische","frisch","versch","sorten"]);
@@ -111,43 +133,61 @@ function offerLine(o){
   return parts.join(" · ");
 }
 
-/* ---------- Liste ---------- */
-const expanded=new Set();
+/* ---------- Screens ---------- */
 const byName=(x,y)=>x.text.localeCompare(y.text,"de",{sensitivity:"base"});
+function showView(v){$("vRes").hidden=v!=="res";$("vCfg").hidden=v!=="cfg";if(v==="res")render()}
+$("toCfg").onclick=()=>showView("cfg");
+$("toRes").onclick=()=>showView("res");
+
 function render(){
   const offers=activeOffers();
-  let hits=0;
+  const sorted=[...items].sort(byName);
+  const withHits=sorted.map(it=>({it,m:matchesFor(it.text,offers)}));
+
+  /* Ergebnis-Screen: nur Produkte mit aktuellem Angebot */
   const ul=$("list");ul.innerHTML="";
-  if(!items.length){
+  const hits=withHits.filter(x=>x.m.length);
+  if(!hits.length){
     const li=document.createElement("li");li.className="empty";
-    li.textContent="Noch nichts auf der Liste. Tippe oben einen Artikel ein.";
+    li.textContent=!items.length?"Noch keine Produkte angelegt. Tippe oben auf „Produkte“, um welche hinzuzufügen."
+      :!data?"Angebote werden geladen …"
+      :"Zu Deinen Produkten gibt es aktuell keine Angebote.";
     ul.appendChild(li);
   }
-  [...items].sort(byName).forEach(it=>{
+  hits.forEach(({it,m})=>{
     const li=document.createElement("li");
     const main=document.createElement("div");main.className="main";
     const t=document.createElement("div");t.className="t";t.textContent=it.text;
     main.appendChild(t);
-    const m=matchesFor(it.text,offers);
-    if(m.length){
-      hits++;li.classList.add("hit");
-      const open=expanded.has(it.text),SHOW=1;
-      (open?m:m.slice(0,SHOW)).forEach(o=>{const d=document.createElement("div");d.className="o";d.innerHTML="<b>%</b> ";d.appendChild(document.createTextNode(offerLine(o)));main.appendChild(d)});
-      if(m.length>SHOW){
-        const d=document.createElement("div");d.className="o more";
-        d.textContent=open?"weniger anzeigen ▴":"+ "+(m.length-SHOW)+" weitere Treffer anzeigen ▾";
-        d.onclick=()=>{open?expanded.delete(it.text):expanded.add(it.text);render()};
-        main.appendChild(d);
-      }
+    const open=expanded.has(it.text),SHOW=1;
+    (open?m:m.slice(0,SHOW)).forEach(o=>{const d=document.createElement("div");d.className="o";d.innerHTML="<b>%</b> ";d.appendChild(document.createTextNode(offerLine(o)));main.appendChild(d)});
+    if(m.length>SHOW){
+      const d=document.createElement("div");d.className="o more";
+      d.textContent=open?"weniger anzeigen ▴":"+ "+(m.length-SHOW)+" weitere Treffer anzeigen ▾";
+      d.onclick=()=>{open?expanded.delete(it.text):expanded.add(it.text);render()};
+      main.appendChild(d);
     }
+    li.appendChild(main);ul.appendChild(li);
+  });
+  $("count").textContent=items.length?`${hits.length} von ${items.length} Produkten im Angebot`:"";
+  $("foot").textContent=statusText();
+
+  /* Konfigurations-Screen: Produkte pflegen */
+  const pl=$("plist");pl.innerHTML="";
+  if(!items.length){
+    const li=document.createElement("li");li.className="empty";li.textContent="Noch keine Produkte. Gib oben das erste ein.";pl.appendChild(li);
+  }
+  withHits.forEach(({it,m})=>{
+    const li=document.createElement("li");
+    const main=document.createElement("div");main.className="main";
+    const t=document.createElement("div");t.className="t";t.textContent=it.text;
+    if(m.length){const s=document.createElement("small");s.textContent=m.length===1?"1 Treffer":m.length+" Treffer";t.appendChild(s)}
+    main.appendChild(t);
     const del=document.createElement("button");del.className="del";del.setAttribute("aria-label","Löschen");del.textContent="×";
     del.onclick=()=>{const i=items.indexOf(it);if(i>-1)items.splice(i,1);store("items",items);render()};
-    li.append(main,del);ul.appendChild(li);
+    li.append(main,del);pl.appendChild(li);
   });
-  let c=items.length?(items.length===1?"1 Artikel":items.length+" Artikel"):"";
-  if(hits)c+=(c?" · ":"")+`${hits} im Angebot`;
-  $("count").textContent=c;
-  $("foot").textContent=statusText();
+  $("pcount").textContent=items.length?(items.length===1?"1 Produkt":items.length+" Produkte"):"";
   setSettingsStatus();
 }
 
@@ -198,10 +238,10 @@ for(const id in CHAINS)$(id).onchange=()=>{
 };
 $("reload").onclick=()=>{$("st").textContent="Lade …";refresh()};
 
-/* ---------- Eingabe ---------- */
+/* ---------- Produkt hinzufügen ---------- */
 $("f").onsubmit=e=>{e.preventDefault();const v=$("in").value.trim();if(!v)return;items.unshift({text:v});$("in").value="";store("items",items);render()};
 
-render();
+showView("res");
 refresh();
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")refresh()});
 </script>

@@ -1,18 +1,29 @@
 {
- "generated": "2026-12-26T05:12:35",
+ "generated": "2026-12-26T15:27:59",
  "sources": {
-  "edeka": {
+  "edeka:046236": {
    "marketId": "046236",
    "marketName": "Gebauer’s EDEKA center",
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
+   "label": "Gebauer",
+   "count": 5,
+   "error": ""
+  },
+  "edeka:045413": {
+   "marketId": "045413",
+   "marketName": "EDEKA Weckert",
+   "validFrom": "2026-12-21",
+   "validTo": "2026-12-26",
+   "label": "Killesberg",
    "count": 5,
    "error": ""
   },
   "aldi": {
    "count": 298,
    "error": "IncompleteRead(112725 bytes read)",
-   "stale": true
+   "stale": true,
+   "label": "ALDI SÜD"
   }
  },
  "offers": [
@@ -25,7 +36,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": ""
+   "category": "",
+   "source": "edeka:046236",
+   "market": "Gebauer"
   },
   {
    "chain": "EDEKA",
@@ -36,7 +49,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": ""
+   "category": "",
+   "source": "edeka:046236",
+   "market": "Gebauer"
   },
   {
    "chain": "EDEKA",
@@ -47,7 +62,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": ""
+   "category": "",
+   "source": "edeka:046236",
+   "market": "Gebauer"
   },
   {
    "chain": "EDEKA",
@@ -58,7 +75,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": ""
+   "category": "",
+   "source": "edeka:046236",
+   "market": "Gebauer"
   },
   {
    "chain": "EDEKA",
@@ -69,7 +88,74 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": ""
+   "category": "",
+   "source": "edeka:046236",
+   "market": "Gebauer"
+  },
+  {
+   "chain": "EDEKA",
+   "title": "Mango EDEKA Herzstücke",
+   "subtitle": "aus Brasilien, genussreif, Klasse I, Stück",
+   "price": "1.99",
+   "priceOld": "",
+   "app": false,
+   "validFrom": "2026-12-21",
+   "validTo": "2026-12-26",
+   "category": "",
+   "source": "edeka:045413",
+   "market": "Killesberg"
+  },
+  {
+   "chain": "EDEKA",
+   "title": "Prodomo Dallmayr",
+   "subtitle": "gemahlener Bohnenkaffee, versch. Sorten, vakuumverpackt, 500g",
+   "price": "5.99",
+   "priceOld": "",
+   "app": false,
+   "validFrom": "2026-12-21",
+   "validTo": "2026-12-26",
+   "category": "",
+   "source": "edeka:045413",
+   "market": "Killesberg"
+  },
+  {
+   "chain": "EDEKA",
+   "title": "Cola* oder Limonade Coca-Cola",
+   "subtitle": "versch. Sorten, 1,25l (zzgl. € 0,25 Pfand)",
+   "price": "0.89",
+   "priceOld": "",
+   "app": false,
+   "validFrom": "2026-12-21",
+   "validTo": "2026-12-26",
+   "category": "",
+   "source": "edeka:045413",
+   "market": "Killesberg"
+  },
+  {
+   "chain": "EDEKA",
+   "title": "Sekt Jules Mumm",
+   "subtitle": "versch. Sorten, 0,75l",
+   "price": "3.69",
+   "priceOld": "",
+   "app": false,
+   "validFrom": "2026-12-21",
+   "validTo": "2026-12-26",
+   "category": "",
+   "source": "edeka:045413",
+   "market": "Killesberg"
+  },
+  {
+   "chain": "EDEKA",
+   "title": "Riesengarnelenschwänze 8/12",
+   "subtitle": "Black-Tiger-Garnelen (Seawater) roh, ohne Kopf, entdarmt, zum Verkauf aufgetaut, aromatisches Fleisch für die vielseitige Verwendung in der Küche, 100 g",
+   "price": "2.99",
+   "priceOld": "",
+   "app": false,
+   "validFrom": "2026-12-21",
+   "validTo": "2026-12-26",
+   "category": "",
+   "source": "edeka:045413",
+   "market": "Killesberg"
   },
   {
    "chain": "ALDI SÜD",
@@ -80,7 +166,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Küche & Backen"
+   "category": "Küche & Backen",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -91,7 +179,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Einrichtung & Wohnen"
+   "category": "Einrichtung & Wohnen",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -102,7 +192,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Bettwäsche & Heimtextilien"
+   "category": "Bettwäsche & Heimtextilien",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -113,7 +205,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Spielzeug"
+   "category": "Spielzeug",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -124,7 +218,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Einrichtung & Wohnen"
+   "category": "Einrichtung & Wohnen",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -135,7 +231,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Fruchtjoghurt & Desserts"
+   "category": "Fruchtjoghurt & Desserts",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -146,7 +244,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Schokolade"
+   "category": "Schokolade",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -157,7 +257,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Spirituosen"
+   "category": "Spirituosen",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -168,7 +270,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Spirituosen"
+   "category": "Spirituosen",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -179,7 +283,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Bratwurst & Würstchen"
+   "category": "Bratwurst & Würstchen",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -190,7 +296,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Geflügel"
+   "category": "Geflügel",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -201,7 +309,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Fisch & Meeresfrüchte"
+   "category": "Fisch & Meeresfrüchte",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -212,7 +322,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Fisch & Meeresfrüchte"
+   "category": "Fisch & Meeresfrüchte",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -223,7 +335,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Hartkäse & Stückkäse"
+   "category": "Hartkäse & Stückkäse",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -234,7 +348,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Geflügel"
+   "category": "Geflügel",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -245,7 +361,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Schweinefleisch"
+   "category": "Schweinefleisch",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -256,7 +374,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Fisch & Meeresfrüchte"
+   "category": "Fisch & Meeresfrüchte",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -267,7 +387,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Rindfleisch"
+   "category": "Rindfleisch",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -278,7 +400,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Fleisch & Fisch"
+   "category": "Fleisch & Fisch",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -289,7 +413,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Chips & Knabbereien"
+   "category": "Chips & Knabbereien",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -300,7 +426,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Geflügel"
+   "category": "Geflügel",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -311,7 +439,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Salami"
+   "category": "Salami",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -322,7 +452,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Papier & Tücher"
+   "category": "Papier & Tücher",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -333,7 +465,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Rindfleisch"
+   "category": "Rindfleisch",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -344,7 +478,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Katzenfutter & Katzenstreu"
+   "category": "Katzenfutter & Katzenstreu",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -355,7 +491,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Naturjoghurt & Skyr"
+   "category": "Naturjoghurt & Skyr",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -366,7 +504,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Naturjoghurt & Skyr"
+   "category": "Naturjoghurt & Skyr",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -377,7 +517,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Fruchtjoghurt & Desserts"
+   "category": "Fruchtjoghurt & Desserts",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -388,7 +530,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Fruchtjoghurt & Desserts"
+   "category": "Fruchtjoghurt & Desserts",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -399,7 +543,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Fruchtjoghurt & Desserts"
+   "category": "Fruchtjoghurt & Desserts",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -410,7 +556,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Fruchtjoghurt & Desserts"
+   "category": "Fruchtjoghurt & Desserts",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -421,7 +569,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Fruchtjoghurt & Desserts"
+   "category": "Fruchtjoghurt & Desserts",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -432,7 +582,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Fruchtjoghurt & Desserts"
+   "category": "Fruchtjoghurt & Desserts",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -443,7 +595,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Fruchtjoghurt & Desserts"
+   "category": "Fruchtjoghurt & Desserts",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -454,7 +608,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Fruchtjoghurt & Desserts"
+   "category": "Fruchtjoghurt & Desserts",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -465,7 +621,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Salami"
+   "category": "Salami",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -476,7 +634,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Chips & Knabbereien"
+   "category": "Chips & Knabbereien",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -487,7 +647,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Chips & Knabbereien"
+   "category": "Chips & Knabbereien",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -498,7 +660,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Reibekäse"
+   "category": "Reibekäse",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -509,7 +673,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Reibekäse"
+   "category": "Reibekäse",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -520,7 +686,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Reibekäse"
+   "category": "Reibekäse",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -531,7 +699,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "TK Fisch & Meeresfrüchte"
+   "category": "TK Fisch & Meeresfrüchte",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -542,7 +712,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "TK Fisch & Meeresfrüchte"
+   "category": "TK Fisch & Meeresfrüchte",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -553,7 +725,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Salami"
+   "category": "Salami",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -564,7 +738,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Salami"
+   "category": "Salami",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -575,7 +751,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Salami"
+   "category": "Salami",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -586,7 +764,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Salami"
+   "category": "Salami",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -597,7 +777,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Salami"
+   "category": "Salami",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -608,7 +790,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Chips & Knabbereien"
+   "category": "Chips & Knabbereien",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -619,7 +803,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Chips & Knabbereien"
+   "category": "Chips & Knabbereien",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -630,7 +816,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Chips & Knabbereien"
+   "category": "Chips & Knabbereien",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -641,7 +829,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Chips & Knabbereien"
+   "category": "Chips & Knabbereien",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -652,7 +842,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Katzenfutter & Katzenstreu"
+   "category": "Katzenfutter & Katzenstreu",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -663,7 +855,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Salami"
+   "category": "Salami",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -674,7 +868,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Salami"
+   "category": "Salami",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -685,7 +881,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Salami"
+   "category": "Salami",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -696,7 +894,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Rindfleisch"
+   "category": "Rindfleisch",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -707,7 +907,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Rindfleisch"
+   "category": "Rindfleisch",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -718,7 +920,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Frischkäse"
+   "category": "Frischkäse",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -729,7 +933,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Frischkäse"
+   "category": "Frischkäse",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -740,7 +946,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Frischkäse"
+   "category": "Frischkäse",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -751,7 +959,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Frischkäse"
+   "category": "Frischkäse",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -762,7 +972,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Frischkäse"
+   "category": "Frischkäse",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -773,7 +985,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Frischkäse"
+   "category": "Frischkäse",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -784,7 +998,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Vegetarisch & Vegan"
+   "category": "Vegetarisch & Vegan",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -795,7 +1011,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Vegetarisch & Vegan"
+   "category": "Vegetarisch & Vegan",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -806,7 +1024,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Ofenkäse"
+   "category": "Ofenkäse",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -817,7 +1037,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Ofenkäse"
+   "category": "Ofenkäse",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -828,7 +1050,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Fruchtjoghurt & Desserts"
+   "category": "Fruchtjoghurt & Desserts",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -839,7 +1063,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Fruchtjoghurt & Desserts"
+   "category": "Fruchtjoghurt & Desserts",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -850,7 +1076,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Fruchtjoghurt & Desserts"
+   "category": "Fruchtjoghurt & Desserts",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -861,7 +1089,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Waschmittel"
+   "category": "Waschmittel",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -872,7 +1102,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Waschmittel"
+   "category": "Waschmittel",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -883,7 +1115,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Waschmittel"
+   "category": "Waschmittel",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -894,7 +1128,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Kleidung"
+   "category": "Kleidung",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -905,7 +1141,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Kleidung"
+   "category": "Kleidung",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -916,7 +1154,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Kleidung"
+   "category": "Kleidung",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -927,7 +1167,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Bettwäsche & Heimtextilien"
+   "category": "Bettwäsche & Heimtextilien",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -938,7 +1180,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Bettwäsche & Heimtextilien"
+   "category": "Bettwäsche & Heimtextilien",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -949,7 +1193,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Kleidung"
+   "category": "Kleidung",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -960,7 +1206,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Kleidung"
+   "category": "Kleidung",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -971,7 +1219,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Bettwäsche & Heimtextilien"
+   "category": "Bettwäsche & Heimtextilien",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -982,7 +1232,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Kleidung"
+   "category": "Kleidung",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -993,7 +1245,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Kleidung"
+   "category": "Kleidung",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1004,7 +1258,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Kleidung"
+   "category": "Kleidung",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1015,7 +1271,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Kleidung"
+   "category": "Kleidung",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1026,7 +1284,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Kleidung"
+   "category": "Kleidung",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1037,7 +1297,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Kleidung"
+   "category": "Kleidung",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1048,7 +1310,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Kleidung"
+   "category": "Kleidung",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1059,7 +1323,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Kleidung"
+   "category": "Kleidung",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1070,7 +1336,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Kleidung"
+   "category": "Kleidung",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1081,7 +1349,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Kleidung"
+   "category": "Kleidung",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1092,7 +1362,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Kleidung"
+   "category": "Kleidung",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1103,7 +1375,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Kleidung"
+   "category": "Kleidung",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1114,7 +1388,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Kleidung"
+   "category": "Kleidung",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1125,7 +1401,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Küche & Backen"
+   "category": "Küche & Backen",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1136,7 +1414,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Küche & Backen"
+   "category": "Küche & Backen",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1147,7 +1427,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Einrichtung & Wohnen"
+   "category": "Einrichtung & Wohnen",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1158,7 +1440,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Einrichtung & Wohnen"
+   "category": "Einrichtung & Wohnen",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1169,7 +1453,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": ""
+   "category": "",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1180,7 +1466,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Einrichtung & Wohnen"
+   "category": "Einrichtung & Wohnen",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1191,7 +1479,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Einrichtung & Wohnen"
+   "category": "Einrichtung & Wohnen",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1202,7 +1492,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Schnittkäse"
+   "category": "Schnittkäse",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1213,7 +1505,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Schnittkäse"
+   "category": "Schnittkäse",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1224,7 +1518,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Schnittkäse"
+   "category": "Schnittkäse",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1235,7 +1531,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Cola"
+   "category": "Cola",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1246,7 +1544,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Cola"
+   "category": "Cola",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1257,7 +1557,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Bier"
+   "category": "Bier",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1268,7 +1570,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Fruchtjoghurt & Desserts"
+   "category": "Fruchtjoghurt & Desserts",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1279,7 +1583,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Fruchtjoghurt & Desserts"
+   "category": "Fruchtjoghurt & Desserts",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1290,7 +1596,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Fruchtjoghurt & Desserts"
+   "category": "Fruchtjoghurt & Desserts",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1301,7 +1609,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Fruchtjoghurt & Desserts"
+   "category": "Fruchtjoghurt & Desserts",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1312,7 +1622,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Fruchtjoghurt & Desserts"
+   "category": "Fruchtjoghurt & Desserts",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1323,7 +1635,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Fruchtjoghurt & Desserts"
+   "category": "Fruchtjoghurt & Desserts",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1334,7 +1648,9 @@
    "app": false,
    "validFrom": "2026-12-21",
    "validTo": "2026-12-26",
-   "category": "Fruchtjoghurt & Desserts"
+   "category": "Fruchtjoghurt & Desserts",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1345,7 +1661,9 @@
    "app": false,
    "validFrom": "2026-12-23",
    "validTo": "2026-12-26",
-   "category": "Heimwerken"
+   "category": "Heimwerken",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1356,7 +1674,9 @@
    "app": false,
    "validFrom": "2026-12-23",
    "validTo": "2026-12-26",
-   "category": "Pflaster"
+   "category": "Pflaster",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1367,7 +1687,9 @@
    "app": false,
    "validFrom": "2026-12-23",
    "validTo": "2026-12-26",
-   "category": "Batterien"
+   "category": "Batterien",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1378,7 +1700,9 @@
    "app": false,
    "validFrom": "2026-12-23",
    "validTo": "2026-12-26",
-   "category": "Batterien"
+   "category": "Batterien",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1389,7 +1713,9 @@
    "app": false,
    "validFrom": "2026-12-23",
    "validTo": "2026-12-26",
-   "category": "Einrichtung & Wohnen"
+   "category": "Einrichtung & Wohnen",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1400,7 +1726,9 @@
    "app": false,
    "validFrom": "2026-12-23",
    "validTo": "2026-12-26",
-   "category": "Einrichtung & Wohnen"
+   "category": "Einrichtung & Wohnen",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1411,7 +1739,9 @@
    "app": false,
    "validFrom": "2026-12-23",
    "validTo": "2026-12-26",
-   "category": "Kleidung"
+   "category": "Kleidung",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1422,7 +1752,9 @@
    "app": false,
    "validFrom": "2026-12-23",
    "validTo": "2026-12-26",
-   "category": "Kleidung"
+   "category": "Kleidung",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1433,7 +1765,9 @@
    "app": false,
    "validFrom": "2026-12-23",
    "validTo": "2026-12-26",
-   "category": "Kleidung"
+   "category": "Kleidung",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1444,7 +1778,9 @@
    "app": false,
    "validFrom": "2026-12-23",
    "validTo": "2026-12-26",
-   "category": "Einrichtung & Wohnen"
+   "category": "Einrichtung & Wohnen",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1455,7 +1791,9 @@
    "app": false,
    "validFrom": "2026-12-23",
    "validTo": "2026-12-26",
-   "category": "Kleidung"
+   "category": "Kleidung",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1466,7 +1804,9 @@
    "app": false,
    "validFrom": "2026-12-23",
    "validTo": "2026-12-26",
-   "category": "Kleidung"
+   "category": "Kleidung",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1477,7 +1817,9 @@
    "app": false,
    "validFrom": "2026-12-23",
    "validTo": "2026-12-26",
-   "category": "Kleidung"
+   "category": "Kleidung",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1488,7 +1830,9 @@
    "app": false,
    "validFrom": "2026-12-23",
    "validTo": "2026-12-26",
-   "category": "Kleidung"
+   "category": "Kleidung",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1499,7 +1843,9 @@
    "app": false,
    "validFrom": "2026-12-23",
    "validTo": "2026-12-26",
-   "category": "Kleidung"
+   "category": "Kleidung",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1510,7 +1856,9 @@
    "app": false,
    "validFrom": "2026-12-23",
    "validTo": "2026-12-26",
-   "category": "Kleidung"
+   "category": "Kleidung",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1521,7 +1869,9 @@
    "app": false,
    "validFrom": "2026-12-23",
    "validTo": "2026-12-26",
-   "category": "Heimwerken"
+   "category": "Heimwerken",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1532,7 +1882,9 @@
    "app": false,
    "validFrom": "2026-12-23",
    "validTo": "2026-12-26",
-   "category": "Einrichtung & Wohnen"
+   "category": "Einrichtung & Wohnen",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1543,7 +1895,9 @@
    "app": false,
    "validFrom": "2026-12-23",
    "validTo": "2026-12-26",
-   "category": "Kleidung"
+   "category": "Kleidung",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1554,7 +1908,9 @@
    "app": false,
    "validFrom": "2026-12-23",
    "validTo": "2026-12-26",
-   "category": "Kleidung"
+   "category": "Kleidung",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1565,7 +1921,9 @@
    "app": false,
    "validFrom": "2026-12-23",
    "validTo": "2026-12-26",
-   "category": "Kleidung"
+   "category": "Kleidung",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1576,7 +1934,9 @@
    "app": false,
    "validFrom": "2026-12-23",
    "validTo": "2026-12-26",
-   "category": "Kleidung"
+   "category": "Kleidung",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1587,7 +1947,9 @@
    "app": false,
    "validFrom": "2026-12-23",
    "validTo": "2026-12-26",
-   "category": "Heimwerken"
+   "category": "Heimwerken",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1598,7 +1960,9 @@
    "app": false,
    "validFrom": "2026-12-23",
    "validTo": "2026-12-26",
-   "category": "Heimwerken"
+   "category": "Heimwerken",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1609,7 +1973,9 @@
    "app": false,
    "validFrom": "2026-12-23",
    "validTo": "2026-12-26",
-   "category": "Heimwerken"
+   "category": "Heimwerken",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1620,7 +1986,9 @@
    "app": false,
    "validFrom": "2026-12-23",
    "validTo": "2026-12-26",
-   "category": "Nahrungsergänzungsmittel"
+   "category": "Nahrungsergänzungsmittel",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1631,7 +1999,9 @@
    "app": false,
    "validFrom": "2026-12-23",
    "validTo": "2026-12-26",
-   "category": "Nahrungsergänzungsmittel"
+   "category": "Nahrungsergänzungsmittel",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1642,7 +2012,9 @@
    "app": false,
    "validFrom": "2026-12-23",
    "validTo": "2026-12-26",
-   "category": "Nahrungsergänzungsmittel"
+   "category": "Nahrungsergänzungsmittel",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1653,7 +2025,9 @@
    "app": false,
    "validFrom": "2026-12-23",
    "validTo": "2026-12-26",
-   "category": "Nahrungsergänzungsmittel"
+   "category": "Nahrungsergänzungsmittel",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1664,7 +2038,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "TK Pizza & Baguettes"
+   "category": "TK Pizza & Baguettes",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1675,7 +2051,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Spirituosen"
+   "category": "Spirituosen",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1686,7 +2064,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Spirituosen"
+   "category": "Spirituosen",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1697,7 +2077,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Schweinefleisch"
+   "category": "Schweinefleisch",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1708,7 +2090,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Salami"
+   "category": "Salami",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1719,7 +2103,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Rindfleisch"
+   "category": "Rindfleisch",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1730,7 +2116,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Fruchtjoghurt & Desserts"
+   "category": "Fruchtjoghurt & Desserts",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1741,7 +2129,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Spirituosen"
+   "category": "Spirituosen",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1752,7 +2142,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Hackfleisch"
+   "category": "Hackfleisch",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1763,7 +2155,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Schnittkäse"
+   "category": "Schnittkäse",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1774,7 +2168,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Schnittkäse"
+   "category": "Schnittkäse",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1785,7 +2181,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Spirituosen"
+   "category": "Spirituosen",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1796,7 +2194,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Blumen & Blumensträuße"
+   "category": "Blumen & Blumensträuße",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1807,7 +2207,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Garten"
+   "category": "Garten",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1818,7 +2220,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Blumen & Blumensträuße"
+   "category": "Blumen & Blumensträuße",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1829,7 +2233,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Garten"
+   "category": "Garten",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1840,7 +2246,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Spirituosen"
+   "category": "Spirituosen",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1851,7 +2259,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Einrichtung & Wohnen"
+   "category": "Einrichtung & Wohnen",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1862,7 +2272,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Schnittkäse"
+   "category": "Schnittkäse",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1873,7 +2285,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Spirituosen"
+   "category": "Spirituosen",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1884,7 +2298,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Spirituosen"
+   "category": "Spirituosen",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1895,7 +2311,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Butter & Margarine"
+   "category": "Butter & Margarine",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1906,7 +2324,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Frischkäse"
+   "category": "Frischkäse",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1917,7 +2337,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Blumen & Blumensträuße"
+   "category": "Blumen & Blumensträuße",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1928,7 +2350,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Spirituosen"
+   "category": "Spirituosen",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1939,7 +2363,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Spirituosen"
+   "category": "Spirituosen",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1950,7 +2376,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Spirituosen"
+   "category": "Spirituosen",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1961,7 +2389,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Spirituosen"
+   "category": "Spirituosen",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1972,7 +2402,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Brötchen & Baguette"
+   "category": "Brötchen & Baguette",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1983,7 +2415,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Brötchen & Baguette"
+   "category": "Brötchen & Baguette",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -1994,7 +2428,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Brötchen & Baguette"
+   "category": "Brötchen & Baguette",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2005,7 +2441,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Herzhafter Brotaufstrich"
+   "category": "Herzhafter Brotaufstrich",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2016,7 +2454,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Herzhafter Brotaufstrich"
+   "category": "Herzhafter Brotaufstrich",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2027,7 +2467,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Herzhafter Brotaufstrich"
+   "category": "Herzhafter Brotaufstrich",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2038,7 +2480,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Herzhafter Brotaufstrich"
+   "category": "Herzhafter Brotaufstrich",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2049,7 +2493,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Fruchtjoghurt & Desserts"
+   "category": "Fruchtjoghurt & Desserts",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2060,7 +2506,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Fruchtjoghurt & Desserts"
+   "category": "Fruchtjoghurt & Desserts",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2071,7 +2519,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Fruchtjoghurt & Desserts"
+   "category": "Fruchtjoghurt & Desserts",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2082,7 +2532,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Fruchtjoghurt & Desserts"
+   "category": "Fruchtjoghurt & Desserts",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2093,7 +2545,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Frischkäse"
+   "category": "Frischkäse",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2104,7 +2558,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Frischkäse"
+   "category": "Frischkäse",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2115,7 +2571,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Frischkäse"
+   "category": "Frischkäse",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2126,7 +2584,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Frischkäse"
+   "category": "Frischkäse",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2137,7 +2597,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Brötchen & Baguette"
+   "category": "Brötchen & Baguette",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2148,7 +2610,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Brötchen & Baguette"
+   "category": "Brötchen & Baguette",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2159,7 +2623,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Chips & Knabbereien"
+   "category": "Chips & Knabbereien",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2170,7 +2636,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Chips & Knabbereien"
+   "category": "Chips & Knabbereien",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2181,7 +2649,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Chips & Knabbereien"
+   "category": "Chips & Knabbereien",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2192,7 +2662,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Chips & Knabbereien"
+   "category": "Chips & Knabbereien",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2203,7 +2675,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Chips & Knabbereien"
+   "category": "Chips & Knabbereien",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2214,7 +2688,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Spirituosen"
+   "category": "Spirituosen",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2225,7 +2701,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Spirituosen"
+   "category": "Spirituosen",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2236,7 +2714,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Waschmittel"
+   "category": "Waschmittel",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2247,7 +2727,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Mayonnaise, Ketchup & Remoulade"
+   "category": "Mayonnaise, Ketchup & Remoulade",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2258,7 +2740,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Mayonnaise, Ketchup & Remoulade"
+   "category": "Mayonnaise, Ketchup & Remoulade",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2269,7 +2753,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Tee"
+   "category": "Tee",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2280,7 +2766,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Tee"
+   "category": "Tee",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2291,7 +2779,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Tee"
+   "category": "Tee",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2302,7 +2792,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Lakritz & Fruchtgummi"
+   "category": "Lakritz & Fruchtgummi",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2313,7 +2805,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Lakritz & Fruchtgummi"
+   "category": "Lakritz & Fruchtgummi",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2324,7 +2818,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Lakritz & Fruchtgummi"
+   "category": "Lakritz & Fruchtgummi",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2335,7 +2831,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Lakritz & Fruchtgummi"
+   "category": "Lakritz & Fruchtgummi",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2346,7 +2844,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Lakritz & Fruchtgummi"
+   "category": "Lakritz & Fruchtgummi",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2357,7 +2857,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Putzmittel"
+   "category": "Putzmittel",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2368,7 +2870,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Naturjoghurt & Skyr"
+   "category": "Naturjoghurt & Skyr",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2379,7 +2883,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Naturjoghurt & Skyr"
+   "category": "Naturjoghurt & Skyr",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2390,7 +2896,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Spirituosen"
+   "category": "Spirituosen",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2401,7 +2909,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Spirituosen"
+   "category": "Spirituosen",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2412,7 +2922,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Spirituosen"
+   "category": "Spirituosen",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2423,7 +2935,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Fisch & Meeresfrüchte"
+   "category": "Fisch & Meeresfrüchte",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2434,7 +2948,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Fisch & Meeresfrüchte"
+   "category": "Fisch & Meeresfrüchte",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2445,7 +2961,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Chips & Knabbereien"
+   "category": "Chips & Knabbereien",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2456,7 +2974,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Chips & Knabbereien"
+   "category": "Chips & Knabbereien",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2467,7 +2987,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Chips & Knabbereien"
+   "category": "Chips & Knabbereien",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2478,7 +3000,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Chips & Knabbereien"
+   "category": "Chips & Knabbereien",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2489,7 +3013,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Hotdogs, Burger Buns & Wraps"
+   "category": "Hotdogs, Burger Buns & Wraps",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2500,7 +3026,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Hotdogs, Burger Buns & Wraps"
+   "category": "Hotdogs, Burger Buns & Wraps",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2511,7 +3039,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Spirituosen"
+   "category": "Spirituosen",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2522,7 +3052,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Spirituosen"
+   "category": "Spirituosen",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2533,7 +3065,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Speisequark"
+   "category": "Speisequark",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2544,7 +3078,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Speisequark"
+   "category": "Speisequark",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2555,7 +3091,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Speisequark"
+   "category": "Speisequark",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2566,7 +3104,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Speisequark"
+   "category": "Speisequark",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2577,7 +3117,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Fruchtjoghurt & Desserts"
+   "category": "Fruchtjoghurt & Desserts",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2588,7 +3130,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Brötchen & Baguette"
+   "category": "Brötchen & Baguette",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2599,7 +3143,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Brötchen & Baguette"
+   "category": "Brötchen & Baguette",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2610,7 +3156,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Waschmittel"
+   "category": "Waschmittel",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2621,7 +3169,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Waschmittel"
+   "category": "Waschmittel",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2632,7 +3182,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Saucen & Fertigsaucen"
+   "category": "Saucen & Fertigsaucen",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2643,7 +3195,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Saucen & Fertigsaucen"
+   "category": "Saucen & Fertigsaucen",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2654,7 +3208,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Saucen & Fertigsaucen"
+   "category": "Saucen & Fertigsaucen",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2665,7 +3221,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Saucen & Fertigsaucen"
+   "category": "Saucen & Fertigsaucen",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2676,7 +3234,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Chips & Knabbereien"
+   "category": "Chips & Knabbereien",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2687,7 +3247,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Chips & Knabbereien"
+   "category": "Chips & Knabbereien",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2698,7 +3260,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Kleidung"
+   "category": "Kleidung",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2709,7 +3273,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Kleidung"
+   "category": "Kleidung",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2720,7 +3286,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Küche & Backen"
+   "category": "Küche & Backen",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2731,7 +3299,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Einrichtung & Wohnen"
+   "category": "Einrichtung & Wohnen",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2742,7 +3312,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Bettwäsche & Heimtextilien"
+   "category": "Bettwäsche & Heimtextilien",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2753,7 +3325,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Bettwäsche & Heimtextilien"
+   "category": "Bettwäsche & Heimtextilien",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2764,7 +3338,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Bettwäsche & Heimtextilien"
+   "category": "Bettwäsche & Heimtextilien",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2775,7 +3351,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Kleidung"
+   "category": "Kleidung",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2786,7 +3364,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Einrichtung & Wohnen"
+   "category": "Einrichtung & Wohnen",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2797,7 +3377,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Einrichtung & Wohnen"
+   "category": "Einrichtung & Wohnen",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2808,7 +3390,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Garten"
+   "category": "Garten",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2819,7 +3403,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Küche & Backen"
+   "category": "Küche & Backen",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2830,7 +3416,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Blumen & Blumensträuße"
+   "category": "Blumen & Blumensträuße",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2841,7 +3429,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Blumen & Blumensträuße"
+   "category": "Blumen & Blumensträuße",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2852,7 +3442,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Einrichtung & Wohnen"
+   "category": "Einrichtung & Wohnen",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2863,7 +3455,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Einrichtung & Wohnen"
+   "category": "Einrichtung & Wohnen",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2874,7 +3468,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Schnittkäse"
+   "category": "Schnittkäse",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2885,7 +3481,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Spirituosen"
+   "category": "Spirituosen",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2896,7 +3494,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Spirituosen"
+   "category": "Spirituosen",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2907,7 +3507,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Chips & Knabbereien"
+   "category": "Chips & Knabbereien",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2918,7 +3520,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Chips & Knabbereien"
+   "category": "Chips & Knabbereien",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2929,7 +3533,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Chips & Knabbereien"
+   "category": "Chips & Knabbereien",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2940,7 +3546,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Süßigkeiten & salzige Snacks"
+   "category": "Süßigkeiten & salzige Snacks",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2951,7 +3559,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Süßigkeiten & salzige Snacks"
+   "category": "Süßigkeiten & salzige Snacks",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2962,7 +3572,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "TK Pizza & Baguettes"
+   "category": "TK Pizza & Baguettes",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2973,7 +3585,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "TK Pizza & Baguettes"
+   "category": "TK Pizza & Baguettes",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2984,7 +3598,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "TK Pizza & Baguettes"
+   "category": "TK Pizza & Baguettes",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -2995,7 +3611,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Putzmittel"
+   "category": "Putzmittel",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -3006,7 +3624,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Putzmittel"
+   "category": "Putzmittel",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -3017,7 +3637,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Blumen & Blumensträuße"
+   "category": "Blumen & Blumensträuße",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -3028,7 +3650,9 @@
    "app": false,
    "validFrom": "2026-12-28",
    "validTo": "2027-01-02",
-   "category": "Blumen & Blumensträuße"
+   "category": "Blumen & Blumensträuße",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -3039,7 +3663,9 @@
    "app": false,
    "validFrom": "2026-12-29",
    "validTo": "2027-01-02",
-   "category": "Silvester"
+   "category": "Silvester",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -3050,7 +3676,9 @@
    "app": false,
    "validFrom": "2026-12-29",
    "validTo": "2027-01-02",
-   "category": "Silvester"
+   "category": "Silvester",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -3061,7 +3689,9 @@
    "app": false,
    "validFrom": "2026-12-29",
    "validTo": "2027-01-02",
-   "category": "Silvester"
+   "category": "Silvester",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -3072,7 +3702,9 @@
    "app": false,
    "validFrom": "2026-12-29",
    "validTo": "2027-01-02",
-   "category": "Silvester"
+   "category": "Silvester",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -3083,7 +3715,9 @@
    "app": false,
    "validFrom": "2026-12-29",
    "validTo": "2027-01-02",
-   "category": "Silvester"
+   "category": "Silvester",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -3094,7 +3728,9 @@
    "app": false,
    "validFrom": "2026-12-29",
    "validTo": "2027-01-02",
-   "category": "Silvester"
+   "category": "Silvester",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -3105,7 +3741,9 @@
    "app": false,
    "validFrom": "2026-12-29",
    "validTo": "2027-01-02",
-   "category": "Silvester"
+   "category": "Silvester",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -3116,7 +3754,9 @@
    "app": false,
    "validFrom": "2026-12-29",
    "validTo": "2027-01-02",
-   "category": "Silvester"
+   "category": "Silvester",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -3127,7 +3767,9 @@
    "app": false,
    "validFrom": "2026-12-29",
    "validTo": "2027-01-02",
-   "category": "Silvester"
+   "category": "Silvester",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -3138,7 +3780,9 @@
    "app": false,
    "validFrom": "2026-12-29",
    "validTo": "2027-01-02",
-   "category": "Silvester"
+   "category": "Silvester",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -3149,7 +3793,9 @@
    "app": false,
    "validFrom": "2026-12-29",
    "validTo": "2027-01-02",
-   "category": "Silvester"
+   "category": "Silvester",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -3160,7 +3806,9 @@
    "app": false,
    "validFrom": "2026-12-29",
    "validTo": "2027-01-02",
-   "category": "Silvester"
+   "category": "Silvester",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -3171,7 +3819,9 @@
    "app": false,
    "validFrom": "2026-12-29",
    "validTo": "2027-01-02",
-   "category": "Silvester"
+   "category": "Silvester",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -3182,7 +3832,9 @@
    "app": false,
    "validFrom": "2026-12-29",
    "validTo": "2027-01-02",
-   "category": "Silvester"
+   "category": "Silvester",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -3193,7 +3845,9 @@
    "app": false,
    "validFrom": "2026-12-29",
    "validTo": "2027-01-02",
-   "category": "Silvester"
+   "category": "Silvester",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -3204,7 +3858,9 @@
    "app": false,
    "validFrom": "2026-12-29",
    "validTo": "2027-01-02",
-   "category": "Silvester"
+   "category": "Silvester",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -3215,7 +3871,9 @@
    "app": false,
    "validFrom": "2026-12-29",
    "validTo": "2027-01-02",
-   "category": "Silvester"
+   "category": "Silvester",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -3226,7 +3884,9 @@
    "app": false,
    "validFrom": "2026-12-29",
    "validTo": "2027-01-02",
-   "category": "Silvester"
+   "category": "Silvester",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -3237,7 +3897,9 @@
    "app": false,
    "validFrom": "2026-12-29",
    "validTo": "2027-01-02",
-   "category": "Silvester"
+   "category": "Silvester",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -3248,7 +3910,9 @@
    "app": false,
    "validFrom": "2026-12-29",
    "validTo": "2027-01-02",
-   "category": "Silvester"
+   "category": "Silvester",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -3259,7 +3923,9 @@
    "app": false,
    "validFrom": "2026-12-29",
    "validTo": "2027-01-02",
-   "category": "Silvester"
+   "category": "Silvester",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -3270,7 +3936,9 @@
    "app": false,
    "validFrom": "2026-12-29",
    "validTo": "2027-01-02",
-   "category": "Silvester"
+   "category": "Silvester",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -3281,7 +3949,9 @@
    "app": false,
    "validFrom": "2026-12-29",
    "validTo": "2027-01-02",
-   "category": "Silvester"
+   "category": "Silvester",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -3292,7 +3962,9 @@
    "app": false,
    "validFrom": "2026-12-29",
    "validTo": "2027-01-02",
-   "category": "Silvester"
+   "category": "Silvester",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -3303,7 +3975,9 @@
    "app": false,
    "validFrom": "2026-12-29",
    "validTo": "2027-01-02",
-   "category": "Silvester"
+   "category": "Silvester",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -3314,7 +3988,9 @@
    "app": false,
    "validFrom": "2026-12-29",
    "validTo": "2027-01-02",
-   "category": "Silvester"
+   "category": "Silvester",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -3325,7 +4001,9 @@
    "app": false,
    "validFrom": "2026-12-29",
    "validTo": "2027-01-02",
-   "category": "Silvester"
+   "category": "Silvester",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -3336,7 +4014,9 @@
    "app": false,
    "validFrom": "2026-12-29",
    "validTo": "2027-01-02",
-   "category": "Silvester"
+   "category": "Silvester",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   },
   {
    "chain": "ALDI SÜD",
@@ -3347,7 +4027,9 @@
    "app": false,
    "validFrom": "2026-12-29",
    "validTo": "2027-01-02",
-   "category": "Silvester"
+   "category": "Silvester",
+   "source": "aldi",
+   "market": "ALDI SÜD"
   }
  ]
 }

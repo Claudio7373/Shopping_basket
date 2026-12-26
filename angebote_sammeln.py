@@ -29,7 +29,7 @@ from urllib.request import Request, urlopen
 # Die Marktnummer steht in der Adresse der Marktseite: edeka.de/maerkte/<NUMMER>/angebote/
 EDEKA_MARKETS = [
     ("046236", "Gebauer"),
-    ("045413", ""),   # Kurzname leer = Name von der EDEKA-Marktseite; z. B. ("045413", "Markt 2") für einen eigenen Namen
+    ("045413", "Killesberg"),   # Kurzname leer = Name von der EDEKA-Marktseite; z. B. ("045413", "Markt 2") für einen eigenen Namen
 ]
 ALDI_BASE = "https://api.aldi-sued.de"
 ALDI_SERVICE_POINT = "B384"   # beliebige gültige Filiale, Angebote sind nicht filialabhängig

@@ -20,14 +20,22 @@ body{background:var(--bg);color:var(--ink);font:16px/1.25 -apple-system,system-u
  padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);display:flex;flex-direction:column}
 .view{display:flex;flex-direction:column;flex:1;min-height:0}
 .view[hidden]{display:none}
-header{padding:20px 20px 6px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
-h1{margin:0;font-size:26px;letter-spacing:-.02em;line-height:1.15}
-#count,#pcount{color:var(--muted);font-size:15px;margin-top:2px;min-height:19px}
+header{padding:18px 20px 6px}
+.hrow{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:6px}
+h1{margin:0;font-size:clamp(19px,6.2vw,26px);letter-spacing:-.02em;line-height:1.15;white-space:nowrap}
+#count,#pcount{color:var(--muted);font-size:15px;min-height:19px}
 .actions{display:flex;align-items:center;gap:8px;flex:none}
 button{font:inherit;border:0;border-radius:12px;padding:0 18px;background:var(--accent);color:var(--onaccent);font-weight:600}
 button.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
 button.pill{height:34px;padding:0 14px;font-size:15px}
 #gear{background:none;color:var(--muted);font-size:26px;padding:4px 6px;font-weight:400;line-height:1}
+#chips{display:flex;flex-wrap:wrap;gap:8px;padding:6px 20px 8px}
+#chips:empty{display:none}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-size:14.5px;font-weight:600;background:var(--surface);color:var(--muted);cursor:pointer;user-select:none}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip::before{content:"";width:14px;height:14px;border-radius:4px;border:2px solid var(--line);flex:none}
+.chip.on{color:var(--ink);border-color:var(--accent)}
+.chip.on::before{background:var(--accent);border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--surface)}
 form#f{display:flex;gap:8px;padding:10px 20px}
 form#f button{height:42px}
 input{flex:1;min-width:0;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)}
@@ -59,9 +67,10 @@ footer{padding:8px 20px;color:var(--muted);font-size:12.5px}
 <!-- Ergebnis-Screen (Startseite) -->
 <div id="vRes" class="view">
   <header>
-    <div><h1>Claudio's shopping list</h1><div id="count"></div></div>
-    <div class="actions"><button id="toCfg" class="ghost pill">Produkte</button><button id="gear" aria-label="Einstellungen">⚙︎</button></div>
+    <h1>Claudio's shopping list</h1>
+    <div class="hrow"><div id="count"></div><div class="actions"><button id="toCfg" class="ghost pill">Produkte</button><button id="gear" aria-label="Einstellungen">⚙︎</button></div></div>
   </header>
+  <div id="chips"></div>
   <ul id="list"></ul>
   <footer id="foot"></footer>
 </div>
@@ -69,8 +78,8 @@ footer{padding:8px 20px;color:var(--muted);font-size:12.5px}
 <!-- Konfigurations-Screen: Produkte pflegen -->
 <div id="vCfg" class="view" hidden>
   <header>
-    <div><h1>Meine Produkte</h1><div id="pcount"></div></div>
-    <div class="actions"><button id="toRes" class="pill">Fertig</button></div>
+    <h1>Meine Produkte</h1>
+    <div class="hrow"><div id="pcount"></div><div class="actions"><button id="toRes" class="pill">Fertig</button></div></div>
   </header>
   <form id="f"><input id="in" placeholder="Produkt hinzufügen" autocomplete="off" enterkeyhint="done"><button class="add">Hinzufügen</button></form>
   <ul id="plist"></ul>
@@ -78,9 +87,7 @@ footer{padding:8px 20px;color:var(--muted);font-size:12.5px}
 
 <div id="sheet">
   <h2>Einstellungen</h2>
-  <label class="chk"><input type="checkbox" id="c_edeka"> EDEKA (lokaler Markt)</label>
-  <label class="chk"><input type="checkbox" id="c_aldi"> ALDI SÜD (bundesweit)</label>
-  <div class="hint">Die Angebote kommen aus der Datei offers.json. Sie wird mit dem Windows-Programm bzw. dem automatischen Lauf auf GitHub erzeugt.</div>
+  <div class="hint">Die Angebote kommen aus der Datei offers.json. Sie wird mit dem Windows-Programm bzw. dem automatischen Lauf auf GitHub erzeugt. Welche Märkte geprüft werden, wählst Du direkt auf der Startseite.</div>
   <div class="row"><button id="reload">Angebote neu laden</button></div>
   <div class="row"><button id="close" class="ghost">Schließen</button></div>
   <div id="st"></div>
@@ -92,7 +99,7 @@ const load=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}
 const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 
 let items=load("items",[]);
-let prefs=load("prefs",{off:[]});          // abgeschaltete Ketten
+let prefs=load("prefs2",{off:[]});         // abgeschaltete Märkte (Quellen-Schlüssel)
 let data=load("offersData",null);          // {generated, sources, offers}
 let loadErr="";
 const expanded=new Set();
@@ -110,10 +117,13 @@ const hit=(hay,w)=>{
 };
 const todayStr=()=>new Date().toLocaleDateString("sv-SE");
 
+const NAMES={edeka:"EDEKA",aldi:"ALDI SÜD"};
+const srcOf=o=>o.source||(o.chain==="ALDI SÜD"?"aldi":"edeka");
+const srcLabel=(k,s)=>(s&&s.label)||(k==="edeka"&&s&&s.marketName)||NAMES[k]||k;
 function activeOffers(){
   if(!data||!Array.isArray(data.offers))return[];
   const t=todayStr();
-  return data.offers.filter(o=>!prefs.off.includes(o.chain)&&(!o.validTo||o.validTo>=t))
+  return data.offers.filter(o=>!prefs.off.includes(srcOf(o))&&(!o.validTo||o.validTo>=t))
     .map(o=>({...o,hay:" "+norm(o.title+" "+(o.subtitle||""))+" "}));
 }
 function matchesFor(text,offers){
@@ -129,8 +139,22 @@ function offerLine(o){
   const p=fmtPrice(o.price);if(p)parts.push(p+(o.app?" (App)":""));
   if(o.validFrom&&o.validFrom>t)parts.push("ab "+fmtDate(o.validFrom));
   else if(o.validTo)parts.push("bis "+fmtDate(o.validTo));
-  if(o.chain)parts.push(o.chain);
+  const mk=o.market||o.chain;if(mk)parts.push(mk);
   return parts.join(" · ");
+}
+
+/* ---------- Märkte auswählen (Chips auf der Startseite) ---------- */
+function renderChips(){
+  const box=$("chips");box.innerHTML="";
+  const src=(data&&data.sources)||{};
+  Object.keys(src).forEach(k=>{
+    const on=!prefs.off.includes(k);
+    const lab=document.createElement("label");lab.className="chip"+(on?" on":"");
+    const cb=document.createElement("input");cb.type="checkbox";cb.checked=on;
+    cb.onchange=()=>{prefs.off=prefs.off.filter(x=>x!==k);if(!cb.checked)prefs.off.push(k);store("prefs2",prefs);render()};
+    lab.append(cb,document.createTextNode(srcLabel(k,src[k])));
+    box.appendChild(lab);
+  });
 }
 
 /* ---------- Screens ---------- */
@@ -146,11 +170,14 @@ function render(){
 
   /* Ergebnis-Screen: nur Produkte mit aktuellem Angebot */
   const ul=$("list");ul.innerHTML="";
+  renderChips();
   const hits=withHits.filter(x=>x.m.length);
   if(!hits.length){
     const li=document.createElement("li");li.className="empty";
+    const srcKeys=Object.keys((data&&data.sources)||{});
     li.textContent=!items.length?"Noch keine Produkte angelegt. Tippe oben auf „Produkte“, um welche hinzuzufügen."
       :!data?"Angebote werden geladen …"
+      :(srcKeys.length&&srcKeys.every(k=>prefs.off.includes(k)))?"Kein Markt ausgewählt. Wähle oben mindestens einen Markt."
       :"Zu Deinen Produkten gibt es aktuell keine Angebote.";
     ul.appendChild(li);
   }
@@ -197,10 +224,9 @@ function statusText(){
   if(!data)return loadErr?("Angebote: "+loadErr):"Angebote werden geladen …";
   const p=[];
   const src=data.sources||{};
-  const names={edeka:"EDEKA",aldi:"ALDI SÜD"};
   for(const k of Object.keys(src)){
     const s=src[k];
-    let t=(names[k]||k)+(k==="edeka"&&s.marketName?" "+s.marketName:"")+": "+(s.count??"?");
+    let t=srcLabel(k,s)+": "+(s.count??"?");
     if(s.error)t+=" (veraltet, Fehler beim letzten Lauf)";
     p.push(t);
   }
@@ -228,14 +254,8 @@ async function refresh(){
 }
 
 /* ---------- Einstellungen ---------- */
-const CHAINS={c_edeka:"EDEKA",c_aldi:"ALDI SÜD"};
-$("gear").onclick=()=>{for(const id in CHAINS)$(id).checked=!prefs.off.includes(CHAINS[id]);$("sheet").classList.add("open");setSettingsStatus()};
+$("gear").onclick=()=>{$("sheet").classList.add("open");setSettingsStatus()};
 $("close").onclick=()=>$("sheet").classList.remove("open");
-for(const id in CHAINS)$(id).onchange=()=>{
-  const n=CHAINS[id];prefs.off=prefs.off.filter(x=>x!==n);
-  if(!$(id).checked)prefs.off.push(n);
-  store("prefs",prefs);render();
-};
 $("reload").onclick=()=>{$("st").textContent="Lade …";refresh()};
 
 /* ---------- Produkt hinzufügen ---------- */

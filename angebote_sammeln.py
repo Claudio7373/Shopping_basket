@@ -4,13 +4,13 @@
 angebote_sammeln.py  -  Komponente 1: Auswertung auf dem Windows-PC (manuell starten)
 
 Holt aktuelle Angebote und schreibt sie in die Datei offers.json:
-  - EDEKA: die Angebotsseite Deines Marktes auf edeka.de (lokale Angebote, Text wird aus der Webseite gelesen)
+  - EDEKA: die Angebotsseiten Deiner Märkte auf edeka.de (lokale Angebote, Text wird aus der Webseite gelesen)
   - ALDI SÜD: öffentliche Produkt-Schnittstelle (bundesweite Wochenangebote)
 
 Aufruf (in PowerShell, im Ordner dieser Datei):
     python angebote_sammeln.py
 Optionen:
-    --markt 046236     EDEKA-Marktnummer (Standard siehe EDEKA_MARKET_ID)
+    --markt 046236=Name  EDEKA-Markt (mehrfach möglich); ersetzt die Liste EDEKA_MARKETS oben
     --out PFAD         Zieldatei (Standard: offers.json neben diesem Skript)
     --kein-edeka       EDEKA überspringen
     --kein-aldi        ALDI SÜD überspringen
@@ -25,7 +25,12 @@ from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
-EDEKA_MARKET_ID = "046236"
+# EDEKA-Märkte: (Marktnummer, Kurzname für die App). Weiteren Markt einfach als neue Zeile ergänzen.
+# Die Marktnummer steht in der Adresse der Marktseite: edeka.de/maerkte/<NUMMER>/angebote/
+EDEKA_MARKETS = [
+    ("046236", "Gebauer"),
+    ("045413", ""),   # Kurzname leer = Name von der EDEKA-Marktseite; z. B. ("045413", "Markt 2") für einen eigenen Namen
+]
 ALDI_BASE = "https://api.aldi-sued.de"
 ALDI_SERVICE_POINT = "B384"   # beliebige gültige Filiale, Angebote sind nicht filialabhängig
 ALDI_LIMIT = 60               # erlaubt: 12, 16, 24, 30, 32, 48, 60
@@ -167,7 +172,7 @@ def fetch_edeka(market_id, debug=False):
     url = f"https://www.edeka.de/maerkte/{market_id}/angebote/"
     html = http_get(url)
     if debug:
-        Path("debug_edeka.html").write_text(html, encoding="utf-8")
+        Path(f"debug_edeka_{market_id}.html").write_text(html, encoding="utf-8")
     name, vfrom, vto, offers = parse_edeka(html)
     if not offers:
         raise RuntimeError("keine Angebote auf der Seite gefunden (Seitenaufbau geändert?)")
@@ -261,17 +266,52 @@ def fetch_aldi(debug=False):
 
 
 # ----------------------------------------------------------------- Hauptprogramm
+def migrate(old):
+    """Alte Dateiformate (nur Schlüssel 'edeka'/'aldi') auf Quellen je Markt umstellen."""
+    if not isinstance(old, dict):
+        return [], {}
+    offs = [dict(o) for o in old.get("offers", []) if isinstance(o, dict)]
+    srcs = old.get("sources", {}) if isinstance(old.get("sources"), dict) else {}
+    edeka_id = (srcs.get("edeka") or {}).get("marketId", "")
+    new_srcs = {}
+    for k, v in srcs.items():
+        v = dict(v)
+        if k == "edeka":
+            k = "edeka:" + edeka_id if edeka_id else "edeka"
+            v.setdefault("label", v.get("marketName") or "EDEKA")
+        elif k == "aldi":
+            v.setdefault("label", "ALDI SÜD")
+        new_srcs[k] = v
+    for o in offs:
+        if "source" not in o:
+            o["source"] = "aldi" if o.get("chain") == "ALDI SÜD" else ("edeka:" + edeka_id if edeka_id else "edeka")
+        if "market" not in o:
+            o["market"] = (new_srcs.get(o["source"]) or {}).get("label") or o.get("chain", "")
+    return offs, new_srcs
+
+
+def parse_markets(values):
+    out = []
+    for v in values:
+        mid, _, label = v.partition("=")
+        mid = mid.strip()
+        if mid:
+            out.append((mid, label.strip()))
+    return out
+
+
 def main():
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description="Angebote sammeln und offers.json schreiben")
-    ap.add_argument("--markt", default=EDEKA_MARKET_ID)
+    ap.add_argument("--markt", action="append", default=[])
     ap.add_argument("--out", default=str(Path(__file__).with_name("offers.json")))
     ap.add_argument("--kein-edeka", action="store_true")
     ap.add_argument("--kein-aldi", action="store_true")
     ap.add_argument("--debug", action="store_true")
     a = ap.parse_args()
     out_path = Path(a.out)
+    markets = parse_markets(a.markt) or list(EDEKA_MARKETS)
 
     old = {}
     if out_path.exists():
@@ -279,41 +319,61 @@ def main():
             old = json.loads(out_path.read_text(encoding="utf-8"))
         except Exception:
             old = {}
-    old_offers = old.get("offers", []) if isinstance(old, dict) else []
-    old_sources = old.get("sources", {}) if isinstance(old, dict) else {}
+    old_offers, old_sources = migrate(old)
 
     offers, sources, ok_any = [], {}, False
 
-    def run(key, chain, enabled, fn):
-        nonlocal ok_any
-        if not enabled:
-            # Übersprungene Kette: bisherige Angebote und Quellenangaben unverändert übernehmen
-            prev = [o for o in old_offers if o.get("chain") == chain]
-            if prev or key in old_sources:
-                sinfo = dict(old_sources.get(key, {}))
+    def carry(match, error=None):
+        """Bisherige Angebote/Quellen übernehmen (Quelle übersprungen oder fehlgeschlagen)."""
+        for k, v in old_sources.items():
+            if match(k):
+                sinfo = dict(v)
+                prev = [o for o in old_offers if o.get("source") == k]
                 sinfo["count"] = len(prev)
-                sources[key] = sinfo
-                offers.extend(prev)
-            return
+                if error is not None:
+                    sinfo.update(error=error, stale=True)
+                sources[k] = sinfo
+        offers.extend(o for o in old_offers if match(o.get("source", "")))
+
+    def run(key, label, fn):
+        nonlocal ok_any
         try:
             info, got = fn()
-            info.update(count=len(got), error="")
+            for o in got:
+                o["source"], o["market"] = key, label
+            info.update(label=label, count=len(got), error="")
             sources[key] = info
             offers.extend(got)
             ok_any = True
-            print(f"{chain}: {len(got)} Angebote gelesen")
+            print(f"{label}: {len(got)} Angebote gelesen")
         except Exception as e:
-            print(f"{chain}: FEHLER - {e}")
-            prev = [o for o in old_offers if o.get("chain") == chain]
-            s = dict(old_sources.get(key, {}))
-            s.update(count=len(prev), error=str(e), stale=True)
-            sources[key] = s
-            offers.extend(prev)
-            if prev:
-                print(f"  (übernehme {len(prev)} ältere {chain}-Angebote aus der bisherigen Datei)")
+            print(f"{label}: FEHLER - {e}")
+            had = any(o.get("source") == key for o in old_offers)
+            carry(lambda k, key=key: k == key, error=str(e))
+            if key not in sources:
+                sources[key] = {"label": label, "count": 0, "error": str(e), "stale": True}
+            if had:
+                print(f"  (übernehme {sources[key]['count']} ältere Angebote aus der bisherigen Datei)")
 
-    run("edeka", "EDEKA", not a.kein_edeka, lambda: fetch_edeka(a.markt, a.debug))
-    run("aldi", "ALDI SÜD", not a.kein_aldi, lambda: (({}), fetch_aldi(a.debug)))
+    if a.kein_edeka:
+        carry(lambda k: k.startswith("edeka"))
+    else:
+        for mid, label in markets:
+            def fn(mid=mid):
+                return fetch_edeka(mid, a.debug)
+            lbl = label or next((v.get("label") for k, v in old_sources.items() if k == "edeka:" + mid), "") or ("EDEKA " + mid)
+            run("edeka:" + mid, lbl, fn)
+            # Wurde kein Kurzname vergeben, den Namen der Marktseite verwenden
+            if not label and sources.get("edeka:" + mid, {}).get("marketName") and not sources["edeka:" + mid].get("error"):
+                nm = sources["edeka:" + mid]["marketName"]
+                sources["edeka:" + mid]["label"] = nm
+                for o in offers:
+                    if o.get("source") == "edeka:" + mid:
+                        o["market"] = nm
+    if a.kein_aldi:
+        carry(lambda k: k == "aldi")
+    else:
+        run("aldi", "ALDI SÜD", lambda: ({}, fetch_aldi(a.debug)))
 
     if not ok_any:
         print("Keine Quelle hat funktioniert - bestehende Datei bleibt unverändert.")

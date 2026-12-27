@@ -12,8 +12,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <style>
-:root{--bg:#F2F4F5;--ink:#14232B;--muted:#6B7C85;--line:#D5DCE0;--accent:#0F766E;--surface:#fff;--onaccent:#fff;--warn:#B45309}
-@media (prefers-color-scheme:dark){:root{--bg:#10191D;--ink:#E8EEF0;--muted:#8A9BA3;--line:#26343A;--accent:#2DD4BF;--surface:#17232A;--onaccent:#062521;--warn:#FBBF24}}
+:root{--bg:#F2F4F5;--ink:#14232B;--muted:#6B7C85;--line:#D5DCE0;--accent:#0F766E;--surface:#fff;--onaccent:#fff;--warn:#B45309;--single:#C2410C;--aldi:#2563EB}
+@media (prefers-color-scheme:dark){:root{--bg:#10191D;--ink:#E8EEF0;--muted:#8A9BA3;--line:#26343A;--accent:#2DD4BF;--surface:#17232A;--onaccent:#062521;--warn:#FBBF24;--single:#FB923C;--aldi:#60A5FA}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%}
 body{background:var(--bg);color:var(--ink);font:16px/1.25 -apple-system,system-ui,sans-serif;
@@ -45,10 +45,16 @@ li{display:flex;align-items:flex-start;gap:10px;padding:7px 0;border-bottom:1px 
 .t{word-break:break-word}
 .t small{color:var(--muted);font-size:12.5px;margin-left:6px}
 .o{font-size:12.5px;color:var(--accent);margin-top:1px;line-height:1.3}
+.o.one{color:var(--single)}
+.o.al{color:var(--aldi)}
 .o b{font-weight:700}
+#legend{display:flex;flex-wrap:wrap;gap:4px 14px;padding:0 20px 6px;font-size:12.5px;color:var(--muted)}
+#legend:empty{display:none}
+#legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:baseline}
 .o.more{color:var(--muted);padding:3px 0 2px;font-weight:600;cursor:pointer}
 .del{background:none;color:var(--muted);padding:0 8px;font-size:20px;line-height:1;font-weight:400}
 .empty{color:var(--muted);padding:24px 0;border:0}
+form#f+.phint,.phint{color:var(--muted);font-size:13px;padding:0 20px 6px}
 footer{padding:8px 20px;color:var(--muted);font-size:12.5px}
 #sheet{position:fixed;inset:0;background:var(--bg);padding:env(safe-area-inset-top) 20px env(safe-area-inset-bottom);overflow:auto;display:none;z-index:10}
 #sheet.open{display:block}
@@ -71,6 +77,7 @@ footer{padding:8px 20px;color:var(--muted);font-size:12.5px}
     <div class="hrow"><div id="count"></div><div class="actions"><button id="toCfg" class="ghost pill">Produkte</button><button id="gear" aria-label="Einstellungen">⚙︎</button></div></div>
   </header>
   <div id="chips"></div>
+  <div id="legend"></div>
   <ul id="list"></ul>
   <footer id="foot"></footer>
 </div>
@@ -82,6 +89,7 @@ footer{padding:8px 20px;color:var(--muted);font-size:12.5px}
     <div class="hrow"><div id="pcount"></div><div class="actions"><button id="toRes" class="pill">Fertig</button></div></div>
   </header>
   <form id="f"><input id="in" placeholder="Produkt hinzufügen" autocomplete="off" enterkeyhint="done"><button class="add">Hinzufügen</button></form>
+  <div class="phint">Tipp: Mit einem Minus schließt Du Begriffe aus, z. B. „Pasta -Zahn“.</div>
   <ul id="plist"></ul>
 </div>
 
@@ -120,26 +128,61 @@ const todayStr=()=>new Date().toLocaleDateString("sv-SE");
 const NAMES={edeka:"EDEKA",aldi:"ALDI SÜD"};
 const srcOf=o=>o.source||(o.chain==="ALDI SÜD"?"aldi":"edeka");
 const srcLabel=(k,s)=>(s&&s.label)||(k==="edeka"&&s&&s.marketName)||NAMES[k]||k;
+const isEdekaSrc=k=>k==="edeka"||k.startsWith("edeka:");
+function selectedEdeka(){return Object.keys((data&&data.sources)||{}).filter(k=>isEdekaSrc(k)&&!prefs.off.includes(k))}
 function activeOffers(){
   if(!data||!Array.isArray(data.offers))return[];
   const t=todayStr();
-  return data.offers.filter(o=>!prefs.off.includes(srcOf(o))&&(!o.validTo||o.validTo>=t))
-    .map(o=>({...o,hay:" "+norm(o.title+" "+(o.subtitle||""))+" "}));
+  const nE=selectedEdeka().length;
+  const groups=new Map(),out=[];
+  data.offers.filter(o=>!prefs.off.includes(srcOf(o))&&(!o.validTo||o.validTo>=t)).forEach(o=>{
+    const lab=o.market||o.chain||"";
+    const key=[o.chain||"",norm(o.title),norm(o.subtitle),o.price,o.validFrom||"",o.validTo||""].join("|");
+    const g=groups.get(key);
+    if(g){if(!g.markets.includes(lab))g.markets.push(lab);return}
+    const n={...o,hay:" "+norm(o.title+" "+(o.subtitle||""))+" ",markets:[lab],nE};
+    groups.set(key,n);out.push(n);
+  });
+  return out;
 }
+// "Pasta -Zahn": Wörter mit führendem Minus werden ausgeschlossen
+function parseQuery(text){
+  const inc=[],exc=[];
+  String(text).split(/\s+/).forEach(p=>{
+    if(/^[-\u2212\u2013]\S/.test(p)){const e=norm(p.slice(1));if(e.length>=2)exc.push(e)}
+    else inc.push(p);
+  });
+  return{inc:inc.join(" "),exc};
+}
+const displayName=text=>parseQuery(text).inc.trim()||String(text);
 function matchesFor(text,offers){
-  const toks=tokensOf(text);
+  const q=parseQuery(text);
+  const toks=tokensOf(q.inc);
   if(!toks.length)return[];
-  return offers.filter(o=>toks.every(w=>hit(o.hay,w)));
+  return offers.filter(o=>toks.every(w=>hit(o.hay,w))&&!q.exc.some(e=>o.hay.includes(e)));
 }
 const fmtPrice=p=>{if(p===""||p==null)return"";const n=Number(p);return isFinite(n)?n.toFixed(2).replace(".",",")+" €":String(p)};
 const fmtDate=d=>{const m=/^\d{4}-(\d\d)-(\d\d)/.exec(d||"");return m?m[2]+"."+m[1]+".":""};
+function marketText(o){
+  const m=o.markets||[o.market||o.chain];
+  if(o.chain==="EDEKA"&&m.length>1){
+    if(o.nE>=2&&m.length>=o.nE)return o.nE===2?"beide EDEKA-Märkte":"alle EDEKA-Märkte";
+    return m.join(" + ");
+  }
+  return m.join(" + ");
+}
+function offerClass(o){
+  if(o.chain==="ALDI SÜD")return"o al";
+  if(o.chain==="EDEKA"&&o.nE>=2&&(o.markets||[]).length<o.nE)return"o one";
+  return"o";
+}
 function offerLine(o){
   const t=todayStr();
   const parts=[o.title];
   const p=fmtPrice(o.price);if(p)parts.push(p+(o.app?" (App)":""));
   if(o.validFrom&&o.validFrom>t)parts.push("ab "+fmtDate(o.validFrom));
   else if(o.validTo)parts.push("bis "+fmtDate(o.validTo));
-  const mk=o.market||o.chain;if(mk)parts.push(mk);
+  parts.push(marketText(o));
   return parts.join(" · ");
 }
 
@@ -157,6 +200,17 @@ function renderChips(){
   });
 }
 
+function renderLegend(){
+  const box=$("legend");box.innerHTML="";
+  const nE=selectedEdeka().length;
+  if(nE<2)return;
+  const add=(cls,txt)=>{const sp=document.createElement("span");const i=document.createElement("i");i.style.background=cls;sp.append(i,document.createTextNode(txt));box.appendChild(sp)};
+  add("var(--accent)","in allen gewählten EDEKA-Märkten");
+  add("var(--single)","nur in einem EDEKA-Markt");
+  const src=(data&&data.sources)||{};
+  if(Object.keys(src).some(k=>!isEdekaSrc(k)&&!prefs.off.includes(k)))add("var(--aldi)","ALDI SÜD");
+}
+
 /* ---------- Screens ---------- */
 const byName=(x,y)=>x.text.localeCompare(y.text,"de",{sensitivity:"base"});
 function showView(v){$("vRes").hidden=v!=="res";$("vCfg").hidden=v!=="cfg";if(v==="res")render()}
@@ -170,7 +224,7 @@ function render(){
 
   /* Ergebnis-Screen: nur Produkte mit aktuellem Angebot */
   const ul=$("list");ul.innerHTML="";
-  renderChips();
+  renderChips();renderLegend();
   const hits=withHits.filter(x=>x.m.length);
   if(!hits.length){
     const li=document.createElement("li");li.className="empty";
@@ -184,10 +238,10 @@ function render(){
   hits.forEach(({it,m})=>{
     const li=document.createElement("li");
     const main=document.createElement("div");main.className="main";
-    const t=document.createElement("div");t.className="t";t.textContent=it.text;
+    const t=document.createElement("div");t.className="t";t.textContent=displayName(it.text);
     main.appendChild(t);
     const open=expanded.has(it.text),SHOW=1;
-    (open?m:m.slice(0,SHOW)).forEach(o=>{const d=document.createElement("div");d.className="o";d.innerHTML="<b>%</b> ";d.appendChild(document.createTextNode(offerLine(o)));main.appendChild(d)});
+    (open?m:m.slice(0,SHOW)).forEach(o=>{const d=document.createElement("div");d.className=offerClass(o);d.innerHTML="<b>%</b> ";d.appendChild(document.createTextNode(offerLine(o)));main.appendChild(d)});
     if(m.length>SHOW){
       const d=document.createElement("div");d.className="o more";
       d.textContent=open?"weniger anzeigen ▴":"+ "+(m.length-SHOW)+" weitere Treffer anzeigen ▾";

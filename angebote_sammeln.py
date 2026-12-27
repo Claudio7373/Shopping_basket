@@ -5,7 +5,7 @@ angebote_sammeln.py  -  Komponente 1: Auswertung auf dem Windows-PC (manuell sta
 
 Holt aktuelle Angebote und schreibt sie in die Datei offers.json:
   - EDEKA: die Angebotsseiten Deiner Märkte auf edeka.de (lokale Angebote, Text wird aus der Webseite gelesen)
-  - ALDI SÜD: öffentliche Produkt-Schnittstelle (bundesweite Wochenangebote)
+  - ALDI SÜD: öffentliche Produkt-Schnittstelle, sonst die Angebotsseiten auf aldi-sued.de (bundesweit)
 
 Aufruf (in PowerShell, im Ordner dieser Datei):
     python angebote_sammeln.py
@@ -29,7 +29,7 @@ from urllib.request import Request, urlopen
 # Die Marktnummer steht in der Adresse der Marktseite: edeka.de/maerkte/<NUMMER>/angebote/
 EDEKA_MARKETS = [
     ("046236", "Gebauer"),
-    ("045413", "Killesberg"),   # Kurzname leer = Name von der EDEKA-Marktseite; z. B. ("045413", "Markt 2") für einen eigenen Namen
+    ("045413", ""),   # Kurzname leer = Name von der EDEKA-Marktseite; z. B. ("045413", "Markt 2") für einen eigenen Namen
 ]
 ALDI_BASE = "https://api.aldi-sued.de"
 ALDI_SERVICE_POINT = "B384"   # beliebige gültige Filiale, Angebote sind nicht filialabhängig
@@ -265,6 +265,130 @@ def fetch_aldi(debug=False):
     return out
 
 
+
+# ----------------------------------------------------------------- ALDI SÜD (Webseite, Ausweichweg)
+ALDI_SITE = "https://www.aldi-sued.de"
+ALDI_TAGS = {"tiefkühlung", "kühlung", "aktion", "regional", "verfügbar", "vegan", "vegetarisch", "neu", "·", "•"}
+
+
+class _Links(HTMLParser):
+    """Sammelt Links (href + sichtbarer Text) einer Seite."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.links, self._cur, self._skip = [], None, 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ("script", "style", "noscript"):
+            self._skip += 1
+        if tag == "a" and self._cur is None:
+            self._cur = [dict(attrs).get("href") or "", []]
+
+    def handle_endtag(self, tag):
+        if tag in ("script", "style", "noscript") and self._skip:
+            self._skip -= 1
+        if tag == "a" and self._cur is not None:
+            href, parts = self._cur
+            self.links.append((href, re.sub(r"\s+", " ", " ".join(parts)).strip()))
+            self._cur = None
+
+    def handle_data(self, data):
+        if self._cur is not None and not self._skip and data.strip():
+            self._cur[1].append(data.strip())
+
+
+def parse_aldi_product(text, day):
+    """Eine Produktkachel: '<Name> Verfügbar ab TT.MM.JJJJ [Tags] [MARKE] <Name> [Größe (Grundpreis)] <Preis> €'."""
+    m = re.match(r"^(?P<name>.+?)\s+Verfügbar ab (?P<d>\d{2})\.(?P<m>\d{2})\.(?P<y>\d{4})\s*(?P<rest>.*)$", text)
+    if not m:
+        return None
+    name, rest = m["name"].strip(), m["rest"]
+    vfrom = f"{m['y']}-{m['m']}-{m['d']}"
+    pm = re.search(r"(\d{1,4},\d{2})\s*€(?![/\d])", rest)
+    price = pm[1].replace(",", ".") if pm else ""
+    head = rest[:pm.start()] if pm else rest
+    idx = head.find(name)
+    if idx >= 0:
+        left, after = head[:idx].strip(), head[idx + len(name):].strip()
+    else:
+        left, after = "", ""
+    toks = left.split()
+    brand = []
+    while toks and (toks[-1] in ("·", "•") or (toks[-1].upper() == toks[-1] and any(c.isalpha() for c in toks[-1]))):
+        t = toks.pop()
+        if t not in ("·", "•"):
+            brand.insert(0, t)
+    category = " ".join(t for t in toks if t.lower() not in ("·", "•", "aktion")).strip()
+    title = " ".join(brand + [name]).strip()
+    return {"chain": "ALDI SÜD", "title": title, "subtitle": after, "price": price, "priceOld": "",
+            "app": False, "validFrom": vfrom or day.isoformat(), "validTo": _saturday(dt.date.fromisoformat(vfrom or day.isoformat())).isoformat(),
+            "category": category}
+
+
+def fetch_aldi_web(debug=False):
+    html = http_get(f"{ALDI_SITE}/angebote")
+    if debug:
+        Path("debug_aldi_web.html").write_text(html, encoding="utf-8")
+    lp = _Links()
+    lp.feed(html)
+    days = []
+    for href, _ in lp.links:
+        m = re.search(r"/angebote/(\d{4}-\d{2}-\d{2})$", href.split("?")[0].split("#")[0])
+        if m and "?" not in href and m[1] not in days:
+            days.append(m[1])
+    today = dt.date.today()
+    days = [d for d in days if _saturday(dt.date.fromisoformat(d)) >= today]
+    if not days:
+        raise RuntimeError("keine Aktionstage auf der ALDI-Angebotsseite gefunden")
+    out, seen, requests = [], set(), 0
+    for d in days:
+        day = dt.date.fromisoformat(d)
+        page, pages = 1, 1
+        while page <= pages and page <= 12:
+            url = f"{ALDI_SITE}/angebote/{d}" + (f"?page={page}" if page > 1 else "")
+            if requests:
+                time.sleep(0.5)
+            requests += 1
+            h = http_get(url)
+            pl = _Links()
+            pl.feed(h)
+            prods = [(href, t) for href, t in pl.links if "/produkt/" in href]
+            if page == 1:
+                nums = [int(x) for href, _ in pl.links for x in re.findall(r"[?&]page=(\d+)", href)]
+                tot = re.search(r"Ab \w+, \d+\. \w+ \((\d+)\)", re.sub(r"\s+", " ", " ".join(_text_of(h))))
+                per = max(len(prods), 1)
+                pages = max([1] + nums + ([-(-int(tot[1]) // per)] if tot else []))
+            if not prods:
+                break
+            for href, t in prods:
+                if href in seen:
+                    continue
+                seen.add(href)
+                o = parse_aldi_product(t, day)
+                if o and o["title"]:
+                    out.append(o)
+            page += 1
+    if not out:
+        raise RuntimeError("keine Produkte auf den ALDI-Seiten gefunden (Seitenaufbau geändert?)")
+    return out
+
+
+def _text_of(html):
+    p = _Text()
+    p.feed(html)
+    return p.parts
+
+
+def fetch_aldi_auto(debug=False):
+    """Erst die Produkt-Schnittstelle, bei Fehler (z. B. 403 auf GitHub) die Webseite."""
+    try:
+        return {"via": "api"}, fetch_aldi(debug)
+    except Exception as e1:
+        try:
+            return {"via": "web"}, fetch_aldi_web(debug)
+        except Exception as e2:
+            raise RuntimeError(f"Schnittstelle: {e1} | Webseite: {e2}")
+
+
 # ----------------------------------------------------------------- Hauptprogramm
 def migrate(old):
     """Alte Dateiformate (nur Schlüssel 'edeka'/'aldi') auf Quellen je Markt umstellen."""
@@ -373,7 +497,7 @@ def main():
     if a.kein_aldi:
         carry(lambda k: k == "aldi")
     else:
-        run("aldi", "ALDI SÜD", lambda: ({}, fetch_aldi(a.debug)))
+        run("aldi", "ALDI SÜD", lambda: fetch_aldi_auto(a.debug))
 
     if not ok_any:
         print("Keine Quelle hat funktioniert - bestehende Datei bleibt unverändert.")

@@ -19,10 +19,11 @@ Optionen:
 Nur Python-Standardbibliothek, keine Installation nötig. Inoffizielle Quellen, nur für den privaten Gebrauch.
 Danach offers.json im GitHub-Repository der App hochladen (Add file > Upload files), vorhandene Datei wird ersetzt.
 """
-import argparse, datetime as dt, json, re, sys, time
+import argparse, datetime as dt, gzip, json, re, sys, time
+from http.client import IncompleteRead
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 # EDEKA-Märkte: (Marktnummer, Kurzname für die App). Weiteren Markt einfach als neue Zeile ergänzen.
@@ -40,17 +41,32 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like
 
 
 # ----------------------------------------------------------------- HTTP
+def _read(url, headers):
+    with urlopen(Request(url, headers=headers), timeout=40) as r:
+        raw = r.read()
+        if "gzip" in (r.headers.get("Content-Encoding") or "").lower():
+            raw = gzip.decompress(raw)
+        return raw.decode("utf-8", "replace")
+
+
 def http_get(url, accept="text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.8"):
-    headers = {"User-Agent": UA, "Accept": accept, "Accept-Language": "de-DE,de;q=0.9"}
-    try:
-        with urlopen(Request(url, headers=headers), timeout=40) as r:
-            return r.read().decode("utf-8", "replace")
-    except HTTPError as e:
-        if e.code != 403:
+    headers = {"User-Agent": UA, "Accept": accept, "Accept-Language": "de-DE,de;q=0.9", "Accept-Encoding": "gzip"}
+    last = None
+    for attempt in range(3):
+        try:
+            try:
+                return _read(url, headers)
+            except HTTPError as e:
+                if e.code != 403:
+                    raise
+                # Zweiter Versuch ohne Browser-Kennung (manche Schnittstellen mögen das lieber)
+                return _read(url, {"Accept": "application/json", "Accept-Encoding": "gzip"})
+        except HTTPError:
             raise
-        # Zweiter Versuch ohne Browser-Kennung (manche Schnittstellen mögen das lieber)
-        with urlopen(Request(url, headers={"Accept": "application/json"}), timeout=40) as r:
-            return r.read().decode("utf-8", "replace")
+        except (IncompleteRead, URLError, OSError, EOFError) as e:
+            last = e  # Verbindung mitten in der Antwort abgebrochen: kurz warten, neu versuchen
+            time.sleep(2 * (attempt + 1))
+    raise RuntimeError(f"Verbindung abgebrochen ({last!r})")
 
 
 # ----------------------------------------------------------------- EDEKA (Webseite des Marktes)
@@ -300,7 +316,13 @@ def parse_aldi_product(text, day):
     """Eine Produktkachel: '<Name> Verfügbar ab TT.MM.JJJJ [Tags] [MARKE] <Name> [Größe (Grundpreis)] <Preis> €'."""
     m = re.match(r"^(?P<name>.+?)\s+Verfügbar ab (?P<d>\d{2})\.(?P<m>\d{2})\.(?P<y>\d{4})\s*(?P<rest>.*)$", text)
     if not m:
-        return None
+        # Ohne "Verfügbar ab": Titel = Text bis zum Preis, Start = Aktionstag der Seite
+        pm0 = re.search(r"(\d{1,4},\d{2})\s*€(?![/\d])", text)
+        if not pm0 or not text[:pm0.start()].strip():
+            return None
+        d0 = day.isoformat()
+        return {"chain": "ALDI SÜD", "title": text[:pm0.start()].strip()[:160], "subtitle": "", "price": pm0[1].replace(",", "."),
+                "priceOld": "", "app": False, "validFrom": d0, "validTo": _saturday(day).isoformat(), "category": ""}
     name, rest = m["name"].strip(), m["rest"]
     vfrom = f"{m['y']}-{m['m']}-{m['d']}"
     pm = re.search(r"(\d{1,4},\d{2})\s*€(?![/\d])", rest)
@@ -340,6 +362,7 @@ def fetch_aldi_web(debug=False):
     if not days:
         raise RuntimeError("keine Aktionstage auf der ALDI-Angebotsseite gefunden")
     out, seen, requests = [], set(), 0
+    diag = f"{len(days)} Tage"
     for d in days:
         day = dt.date.fromisoformat(d)
         page, pages = 1, 1
@@ -352,6 +375,11 @@ def fetch_aldi_web(debug=False):
             pl = _Links()
             pl.feed(h)
             prods = [(href, t) for href, t in pl.links if "/produkt/" in href]
+            if len(diag) < 400 and page == 1:
+                i = h.find("/produkt/")
+                diag += (f" | {d}: HTML {len(h)} Zeichen, {len(pl.links)} Links, {len(prods)} Produkt-Links, "
+                         f"{h.count('Verfügbar ab')}x 'Verfügbar ab'"
+                         + (f", erster Link: {prods[0][1][:90]!r}" if prods else f", Anfang: {re.sub(chr(10), ' ', h[i - 40:i + 120])!r}" if i >= 0 else f", Titel: {re.sub(chr(10), ' ', h[:0])}"))
             if page == 1:
                 nums = [int(x) for href, _ in pl.links for x in re.findall(r"[?&]page=(\d+)", href)]
                 tot = re.search(r"Ab \w+, \d+\. \w+ \((\d+)\)", re.sub(r"\s+", " ", " ".join(_text_of(h))))
@@ -368,7 +396,7 @@ def fetch_aldi_web(debug=False):
                     out.append(o)
             page += 1
     if not out:
-        raise RuntimeError("keine Produkte auf den ALDI-Seiten gefunden (Seitenaufbau geändert?)")
+        raise RuntimeError("keine Produkte auf den ALDI-Seiten gefunden (" + diag + ")")
     return out
 
 
